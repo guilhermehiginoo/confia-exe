@@ -534,7 +534,7 @@ img {
 
 /* Teclado aberto no celular: o campo digitado rola pra cima do Biscoitinho, que não se mexe. */
 @container (max-width: 899px) {
-  .tela:has(.campo__input:focus) .tela__corpo {
+  .tela:has(.campo__input) .tela__corpo {
     scroll-padding-bottom: 220px;
   }
 }
@@ -565,7 +565,8 @@ img {
     display: grid;
     grid-template-columns: minmax(0, 720px) 340px;
     grid-template-rows: auto auto;
-    align-content: center;
+    /* safe: se o card não couber, alinha no topo em vez de cortar o começo. */
+    align-content: safe center;
     justify-content: center;
     column-gap: 56px;
     padding: 40px;
@@ -789,8 +790,8 @@ img {
   color: var(--tinta);
 }
 
-/* Parece texto comum de propósito: só quem lê acha. */
-.clausula-premio {
+/* Parece texto comum de propósito: só quem lê acha a cláusula do prêmio. */
+.clausula {
   padding: 0;
   border: 0;
   background: none;
@@ -800,9 +801,125 @@ img {
   cursor: pointer;
 }
 
-.clausula-premio:focus-visible {
+.clausula:focus-visible,
+.saiba summary:focus-visible,
+.sugestoes .etiqueta:focus-visible {
   outline: 3px solid var(--rosa);
   outline-offset: 2px;
+}
+
+.clausula__nota {
+  border-left: 4px solid var(--tinta);
+  background: var(--lilas);
+  padding: 6px 8px;
+}
+
+.termos .clausula__nota {
+  color: var(--tinta);
+}
+
+.lupa {
+  margin: 0;
+  font: 700 16px var(--fonte-titulo);
+}
+
+/* As cláusulas já têm número (§): sem as bolinhas sobra largura pro texto. */
+.termos .lista li::before {
+  content: none;
+}
+
+/* No celular, durante a lupa o Biscoitinho encolhe pra lista de cláusulas ganhar altura. */
+@container (max-width: 899px) {
+  .tela:has(.lupa) .biscoitinho__img {
+    width: 64px;
+  }
+
+  .tela:has(.lupa) .fala {
+    margin-bottom: 8px;
+  }
+
+  .tela:has(.lupa) .termos {
+    max-height: max(160px, calc(100dvh - 420px));
+    padding-bottom: 48px;
+  }
+}
+
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sugestoes .etiqueta {
+  min-height: 48px;
+}
+
+.saiba summary {
+  min-height: 48px;
+  align-content: center;
+  font: 700 16px var(--fonte-titulo);
+  cursor: pointer;
+}
+
+.saiba .lista {
+  margin-top: 8px;
+}
+
+.interruptor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px;
+  border: var(--borda);
+  font: 700 17px var(--fonte-titulo);
+  cursor: pointer;
+}
+
+.interruptor__input {
+  appearance: none;
+  flex: none;
+  width: 64px;
+  height: 34px;
+  margin: 0;
+  border: 3px solid var(--tinta);
+  background: linear-gradient(var(--tinta) 0 0) 3px center / 22px 22px no-repeat var(--branco);
+  cursor: pointer;
+}
+
+.interruptor__input:checked {
+  background-color: var(--verde);
+  background-position: calc(100% - 3px) center;
+}
+
+.interruptor__input:focus-visible {
+  outline: 4px solid var(--rosa);
+  outline-offset: 3px;
+}
+
+.interruptor__rotulo {
+  flex: 1;
+}
+
+.interruptor__estado::after {
+  content: "Desligada";
+}
+
+.interruptor__input:checked ~ .interruptor__estado::after {
+  content: "Ligada";
+}
+
+.creditos {
+  font-size: 13px;
+}
+
+.creditos p {
+  margin: 0;
+}
+
+.creditos a {
+  color: inherit;
 }
 
 .aviso__fechar {

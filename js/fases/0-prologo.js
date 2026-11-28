@@ -3,21 +3,33 @@
   const C = window.Confia;
   const { jogo, registrar, trocarBiscoitinho } = C.Motor;
 
+  const AUTORES = [
+    "Guilherme Higino de Araújo Silva",
+    "Igor Vinicius Silva de Oliveira",
+    "Lázaro Gabriel Ewerton da Silva Santos",
+    "Mariana Raquel de Morais",
+    "Victor Emanuel Oliveira Silva",
+  ];
+  const LICENCA = { nome: "CC BY-NC-SA 4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/" };
+
   const telaInicio = () => {
     jogo.innerHTML = C.Capa({
       emocao: "animado",
       conteudo: `<p class="capa__frase">Nem tudo na internet é o que parece.</p>
         <div class="capa__acoes">${C.Botao("Jogar", { primario: true, centro: true, acao: "jogar" })}${C.Botao("Créditos", { centro: true, acao: "creditos" })}</div>`,
-      rodape: C.Creditos(
-        [
-          "Guilherme Higino de Araújo Silva",
-          "Igor Vinicius Silva de Oliveira",
-          "Lázaro Gabriel Ewerton da Silva Santos",
-          "Mariana Raquel de Morais",
-          "Victor Emanuel Oliveira Silva",
-        ],
-        { nome: "CC BY-NC-SA 4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/" },
-      ),
+      rodape: C.Creditos(AUTORES, LICENCA),
+    });
+  };
+
+  const telaCreditos = () => {
+    jogo.innerHTML = C.Tela({
+      conteudo: C.Card({ icone: "🍪", titulo: "Créditos", conteudo:
+        C.Titulo("Quem fez o Confia?") +
+        C.Lista(AUTORES) +
+        C.Texto("Trabalho da disciplina IMD0530 - Software Livre, Educação e Cultura, ministrada pelo professor Dennys Leite Maia.") +
+        `<div class="creditos">${C.Creditos([], LICENCA)}</div>` }),
+      lateral: C.Biscoitinho("timido", "Eu também ajudei, tá? Um pouquinho.") +
+        C.Escolhas("", C.Botao("Voltar", { primario: true, centro: true, acao: "ir-inicio" })),
     });
   };
 
@@ -73,6 +85,7 @@
   registrar({
     acoes: {
       "ir-inicio": telaInicio,
+      creditos: telaCreditos,
       jogar: telaCarregando,
       "proxima-fala": proximaFala,
     },

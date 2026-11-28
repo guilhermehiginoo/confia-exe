@@ -3,7 +3,12 @@
   const C = window.Confia;
   const jogo = document.getElementById("jogo");
   // Escolhas da partida, usadas depois no dossiê.
-  const partida = { usuario: "", forcaSenha: 0, leuTermos: false, aceitouTermos: false, leitorAtento: false, migalhas: [] };
+  const partida = {
+    usuario: "", forcaSenha: 0, verificacao: false,
+    leuTermos: false, aceitouTermos: false, leitorAtento: false, clausulasAchadas: [],
+    coracoes: 0, // 1 por fase bem resolvida, usados na batalha final
+    migalhas: [],
+  };
 
   const acoes = {}; // data-acao do botão: função chamada no clique
   const reacoes = {}; // data-acao do botão: [emoção, fala] quando o mouse passa por cima
