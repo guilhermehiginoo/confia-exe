@@ -240,7 +240,6 @@
 
   // ---- Fim da fase ----
 
-  // A fase 2 entra aqui: trocar o botão "Jogar de novo" por um com a ação "ir-perfil".
   const telaContaCriada = () => {
     jogo.innerHTML = C.Tela({
       cena: 4, total: 12,
@@ -248,9 +247,9 @@
         C.Titulo(`Bem-vindo ao FaceCookie, @${partida.usuario}`) +
         // A dica é só pra quem leu: quem aceitou direto vê a lição no dossiê do final.
         (partida.leuTermos ? C.Dica("você não precisa ler 47 páginas. Procure as palavras dados, compartilhar, localização e excluir.") : "") +
-        C.Texto("12 colegas da sua turma já estão no FaceCookie! A próxima fase, completar o perfil, ainda está em construção.") }),
+        C.Texto("12 colegas da sua turma já estão no FaceCookie!") }),
       lateral: C.Biscoitinho("animado", "Aeee, conta criada! Agora vem a parte divertida.") +
-        C.Escolhas("", C.Botao("Jogar de novo", { primario: true, centro: true, acao: "reiniciar" })),
+        C.Escolhas("", C.Botao("Completar perfil", { primario: true, centro: true, acao: "ir-perfil" })),
     });
   };
 
@@ -264,7 +263,6 @@
       "ver-clausula": verClausula,
       "leitor-atento": resgatarPremio,
       "aceitar-termos": aceitarTermos,
-      reiniciar: () => location.reload(), // recarregar zera a partida
     },
     reacoes: {
       "aceitar-termos": ["animado", "Isso! Clica! Clica logo!"],

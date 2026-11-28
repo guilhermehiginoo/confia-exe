@@ -6,11 +6,13 @@
   const partida = {
     usuario: "", forcaSenha: 0, verificacao: false,
     leuTermos: false, aceitouTermos: false, leitorAtento: false, clausulasAchadas: [],
+    perfilMostrado: [], perfilPublico: false, // ids dos campos que o jogador deixou visíveis
     coracoes: 0, // 1 por fase bem resolvida, usados na batalha final
     migalhas: [],
   };
 
-  const acoes = {}; // data-acao do botão: função chamada no clique
+  // data-acao do botão: função chamada no clique. Recarregar a página zera a partida.
+  const acoes = { reiniciar: () => location.reload() };
   const reacoes = {}; // data-acao do botão: [emoção, fala] quando o mouse passa por cima
   const sons = {}; // data-acao do botão: nome em C.Som que substitui o som de clique
   const entradas = {}; // id do campo: função chamada enquanto o jogador digita
@@ -52,14 +54,17 @@
     som();
     setTimeout(() => el.remove(), ms);
   };
-  const migalha = (id, licao) => {
-    partida.migalhas.push({ id, licao });
+  // Várias migalhas de uma vez viram um aviso só.
+  const guardarMigalhas = (novas) => {
+    if (!novas.length) return;
+    partida.migalhas.push(...novas);
     notificar({
       icone: "🍪", variante: "migalha",
-      titulo: `+1 migalha (${partida.migalhas.length})`,
+      titulo: `+${novas.length} ${novas.length === 1 ? "migalha" : "migalhas"} (${partida.migalhas.length})`,
       texto: "Alguém guardou isso sobre você…",
     }, C.Som.alerta);
   };
+  const migalha = (id, licao) => guardarMigalhas([{ id, licao }]);
   avisos.addEventListener("click", (e) => e.target.closest(".aviso__fechar")?.closest(".aviso").remove());
 
   // No PC, o Biscoitinho reage quando o mouse passa por cima de certos botões.
@@ -99,5 +104,5 @@
   botaoSom.addEventListener("click", () => { C.Som.alternar(); mostrarSom(); C.Som.clique(); });
   mostrarSom();
 
-  C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha };
+  C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha, guardarMigalhas };
 })();

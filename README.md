@@ -66,7 +66,7 @@ REA em HTML, CSS e JS puro.
 
 - Para passar de fase, chame `C.Motor.ir("ir-perfil")` ou use um botão com essa ação.
 - Os nomes de ações e campos são compartilhados entre as fases: um nome repetido gera erro no console.
-- Guarde em `partida` o que outra fase vai precisar, e use `migalha(id, licao)` nas escolhas arriscadas.
+- Guarde em `partida` o que outra fase vai precisar, e use `migalha(id, licao)` nas escolhas arriscadas (ou `guardarMigalhas([{ id, licao }, ...])` para várias com um aviso só).
 
 ## Licença
 
