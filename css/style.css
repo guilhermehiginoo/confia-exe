@@ -1530,3 +1530,205 @@ img {
   cursor: not-allowed;
   opacity: .55;
 }
+
+/* ---- Link do desconhecido e chuva de spam (fase 4) ---- */
+
+.aviso-chat {
+  margin: 0;
+  padding: 8px 10px;
+  border: 3px solid var(--tinta);
+  background: #ffe3f8;
+  font-size: 14px;
+}
+
+.mensagem--link {
+  font: 600 15px var(--fonte-codigo);
+  color: var(--roxo);
+  text-decoration: underline;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.mensagem--link:focus-visible {
+  outline: 4px solid var(--rosa);
+  outline-offset: 3px;
+}
+
+.cronometro {
+  justify-self: start;
+  margin: 0;
+  padding: 4px 12px;
+  border: 3px solid var(--tinta);
+  background: var(--rosa);
+  color: var(--branco);
+  font: 700 20px var(--fonte-codigo);
+}
+
+.investigar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.investigar .etiqueta {
+  min-height: 44px;
+}
+
+.pistas {
+  display: grid;
+  gap: 8px;
+}
+
+.pistas:empty {
+  display: none;
+}
+
+.pista {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 3px solid var(--tinta);
+  background: var(--lilas);
+}
+
+.site-oficial {
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  background: var(--branco);
+  border: 3px solid var(--tinta);
+}
+
+.site-oficial span {
+  font-size: 13px;
+  color: var(--apagado);
+}
+
+.site-oficial p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.barra-endereco {
+  margin: 0;
+  padding: 6px 10px;
+  border: 3px solid var(--tinta);
+  background: #f1eef6;
+  font: 14px var(--fonte-codigo);
+  overflow-wrap: anywhere;
+}
+
+/* Página do golpe: as caixas se empilham por cima umas das outras. */
+.spam-area {
+  position: relative;
+  height: max(240px, calc(100dvh - 400px));
+  overflow: hidden;
+  border: 3px dashed var(--tinta);
+  background: repeating-linear-gradient(45deg, #fff4c2 0 14px, #ffe98a 14px 28px);
+}
+
+.popup {
+  position: absolute;
+  width: min(300px, 88%);
+  background: var(--branco);
+  border: var(--borda);
+  box-shadow: var(--sombra);
+  font-family: var(--fonte-texto);
+}
+
+.popup__topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 3px 3px 10px;
+  background: var(--tinta);
+  color: var(--branco);
+  font: 700 13px var(--fonte-titulo);
+}
+
+/* O X de verdade e o X desenhado são iguais de propósito: só muda onde estão. */
+.popup__fechar,
+.popup__falso {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--tinta);
+  background: var(--branco);
+  color: var(--tinta);
+  font: 700 20px/1 var(--fonte-titulo);
+  cursor: pointer;
+}
+
+.popup__fechar {
+  margin-left: auto;
+}
+
+.popup__corpo {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  font-size: 14px;
+}
+
+.popup__falso {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.popup__titulo {
+  margin: 0;
+  padding-right: 44px;
+  font: 700 16px/1.2 var(--fonte-titulo);
+}
+
+.popup__texto {
+  margin: 0;
+}
+
+.popup__senha {
+  padding: 6px 8px;
+  border: 3px solid var(--tinta);
+  font: 14px var(--fonte-codigo);
+}
+
+.popup__botao {
+  min-height: 48px;
+  border: 3px solid var(--tinta);
+  background: var(--verde);
+  color: var(--tinta);
+  font: 700 17px var(--fonte-titulo);
+  cursor: pointer;
+}
+
+.popup__fechar:focus-visible,
+.popup__falso:focus-visible,
+.popup__botao:focus-visible {
+  outline: 4px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .popup {
+    animation: popup-surge .18s ease-out;
+  }
+}
+
+@keyframes popup-surge {
+  from {
+    transform: scale(.85);
+    opacity: 0;
+  }
+}
+
+@container (min-width: 900px) {
+  /* A conversa divide o card com o aviso e o cronômetro: sobra menos altura. */
+  .feed--chat {
+    max-height: max(200px, calc(100dvh - 440px));
+  }
+
+  .spam-area {
+    height: max(280px, calc(100dvh - 400px));
+  }
+}

@@ -9,6 +9,7 @@
     perfilMostrado: [], perfilPublico: false, // ids dos campos que o jogador deixou visíveis
     perfilFoto: "", // gato, selfie ou paisagem
     postFoto: "", postLegenda: "", postLocalizacao: false, aceitouDesconhecido: false,
+    clicouLink: false, bloqueouGamer: false, spamCliques: 0, entregouSenhaSpam: false, deuPermissaoSpam: false,
     coracoes: 0, // 1 por fase bem resolvida, usados na batalha final
     migalhas: [],
   };
@@ -106,5 +107,8 @@
   botaoSom.addEventListener("click", () => { C.Som.alternar(); mostrarSom(); C.Som.clique(); });
   mostrarSom();
 
-  C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha, guardarMigalhas };
+  // Total de cenas do jogo inteiro, pra barra de progresso do topo. Ajustar quando as fases finais existirem.
+  const CENAS = 21;
+
+  C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha, guardarMigalhas, CENAS };
 })();
