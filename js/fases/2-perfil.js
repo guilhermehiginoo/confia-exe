@@ -146,7 +146,7 @@
 
   const telaPerfil = () => {
     jogo.innerHTML = C.Tela({
-      cena: 5, total: 12,
+      cena: 5, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: "✏️", titulo: "Editar perfil", selo: "dados de mentira", conteudo:
         `<div id="perfil-completo" aria-live="polite">${medidorPerfil()}</div>` +
         `<div class="perfil-editor">
@@ -237,7 +237,7 @@
 
   const telaVisibilidade = ({ vendo = false } = {}) => {
     jogo.innerHTML = C.Tela({
-      cena: 6, total: 12,
+      cena: 6, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: vendo ? "👀" : "🔒", titulo: vendo ? "Como um desconhecido vê" : "Quem pode ver seu perfil?", conteudo: vendo
         ? previaDoDesconhecido() + C.Etiqueta("← Voltar", { acao: "fechar-previa" })
         : C.Texto("Público: qualquer pessoa no FaceCookie vê tudo o que você mostrou.") +
@@ -262,7 +262,7 @@
 
   const telaPerfilPronto = () => {
     jogo.innerHTML = C.Tela({
-      cena: 7, total: 12,
+      cena: 7, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: "🎉", titulo: "Perfil no ar!", variante: "acerto", conteudo:
         C.Titulo(`@${partida.usuario} está no FaceCookie`) +
         C.Texto("Hora do seu primeiro post!") }),

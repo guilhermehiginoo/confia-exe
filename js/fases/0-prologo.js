@@ -27,7 +27,7 @@
         C.Titulo("Quem fez o Confia?") +
         C.Lista(AUTORES) +
         C.Texto("Trabalho da disciplina IMD0530 - Software Livre, Educação e Cultura, ministrada pelo professor Dennys Leite Maia.") +
-        `<div class="creditos">${C.Creditos([], LICENCA)}</div>` }),
+        `<div class="creditos">${C.Creditos([], LICENCA)}<p>Música: "Playful" (Playful Music), de andriih, via <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a> · <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">Licença de Conteúdo do Pixabay</a></p></div>` }),
       lateral: C.Biscoitinho("timido", "Eu também ajudei, tá? Um pouquinho.") +
         C.Escolhas("", C.Botao("Voltar", { primario: true, centro: true, acao: "ir-inicio" })),
     });
