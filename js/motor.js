@@ -100,12 +100,18 @@
 
   jogo.addEventListener("input", (e) => entradas[e.target.id]?.(e));
 
-  const botaoSom = document.getElementById("som");
+  // Dois botões: efeitos sonoros e música, cada um liga e desliga sozinho.
+  const botaoEfeitos = document.getElementById("som");
+  const botaoMusica = document.getElementById("musica");
   const mostrarSom = () => {
-    botaoSom.textContent = C.Som.mudo ? "🔇" : "🔊";
-    botaoSom.setAttribute("aria-pressed", !C.Som.mudo);
+    botaoEfeitos.textContent = C.Som.mudoEfeitos ? "🔇" : "🔊";
+    botaoEfeitos.setAttribute("aria-pressed", !C.Som.mudoEfeitos);
+    botaoEfeitos.title = C.Som.mudoEfeitos ? "Efeitos sonoros desligados" : "Efeitos sonoros ligados";
+    botaoMusica.setAttribute("aria-pressed", !C.Som.mudoMusica);
+    botaoMusica.title = C.Som.mudoMusica ? "Música desligada" : "Música ligada";
   };
-  botaoSom.addEventListener("click", () => { C.Som.alternar(); mostrarSom(); C.Som.clique(); });
+  botaoEfeitos.addEventListener("click", () => { C.Som.alternarEfeitos(); mostrarSom(); C.Som.clique(); });
+  botaoMusica.addEventListener("click", () => { C.Som.alternarMusica(); mostrarSom(); C.Som.clique(); });
   mostrarSom();
 
   // Total de cenas do jogo inteiro, pra barra de progresso do topo. Ajustar quando as fases finais existirem.

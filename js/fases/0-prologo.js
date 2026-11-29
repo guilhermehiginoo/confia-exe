@@ -12,11 +12,26 @@
   ];
   const LICENCA = { nome: "CC BY-NC-SA 4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/" };
 
+  // Recursos de fora que o jogo usa. Recurso novo (música, voz, fonte, imagem) entra nesta lista.
+  const RECURSOS = [
+    {
+      icone: "🗣️", nome: "Piper TTS", url: "https://github.com/OHF-Voice/piper1-gpl",
+      uso: "Voz da narração. As falas são geradas no nosso computador, sem internet e sem custo.",
+      licenca: "Software livre (GPL-3.0), da Open Home Foundation. Voz pt_BR-faber-medium, sob licença MIT.",
+    },
+    {
+      icone: "🎵", nome: "Pixabay", url: "https://pixabay.com/",
+      uso: "Música de fundo: \"Playful\" (Playful Music), de andriih.",
+      licenca: "Licença de Conteúdo do Pixabay: uso gratuito, com crédito ao autor.",
+      licencaUrl: "https://pixabay.com/service/license-summary/",
+    },
+  ];
+
   const telaInicio = () => {
     jogo.innerHTML = C.Capa({
       emocao: "animado",
       conteudo: `<p class="capa__frase">Nem tudo na internet é o que parece.</p>
-        <div class="capa__acoes">${C.Botao("Jogar", { primario: true, centro: true, acao: "jogar" })}${C.Botao("Créditos", { centro: true, acao: "creditos" })}</div>`,
+        <div class="capa__acoes">${C.Botao("Jogar", { primario: true, centro: true, acao: "jogar" })}${C.Botao("Créditos", { centro: true, acao: "creditos" })}${C.Botao("📚 Recursos livres", { centro: true, acao: "recursos" })}</div>`,
       rodape: C.Creditos(AUTORES, LICENCA),
     });
   };
@@ -27,8 +42,26 @@
         C.Titulo("Quem fez o Confia?") +
         C.Lista(AUTORES) +
         C.Texto("Trabalho da disciplina IMD0530 - Software Livre, Educação e Cultura, ministrada pelo professor Dennys Leite Maia.") +
-        `<div class="creditos">${C.Creditos([], LICENCA)}<p>Música: "Playful" (Playful Music), de andriih, via <a href="https://pixabay.com/" target="_blank" rel="noopener">Pixabay</a> · <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">Licença de Conteúdo do Pixabay</a></p></div>` }),
+        C.Texto("A música e a voz da narração vêm de fora: veja em Recursos livres.") +
+        `<div class="creditos">${C.Creditos([], LICENCA)}</div>` }),
       lateral: C.Biscoitinho("timido", "Eu também ajudei, tá? Um pouquinho.") +
+        C.Escolhas("", C.Botao("Voltar", { primario: true, centro: true, acao: "ir-inicio" })),
+    });
+  };
+
+  const telaRecursos = () => {
+    const link = (url, texto) => `<a href="${C.esc(url)}" target="_blank" rel="noopener">${C.esc(texto)}</a>`;
+    jogo.innerHTML = C.Tela({
+      conteudo: C.Card({ icone: "📚", titulo: "Recursos livres", conteudo:
+        C.Texto("O Confia? foi feito com recursos livres ou gratuitos. Estes vieram de fora:") +
+        `<ul class="recursos">${RECURSOS.map((r) => `
+          <li>
+            <h3><span aria-hidden="true">${r.icone}</span> ${link(r.url, r.nome)}</h3>
+            <p>${C.esc(r.uso)}</p>
+            <p class="recursos__licenca">${r.licencaUrl ? link(r.licencaUrl, r.licenca) : C.esc(r.licenca)}</p>
+          </li>`).join("")}</ul>` +
+        C.Texto("O resto do Confia? é do nosso grupo e está sob a licença CC BY-NC-SA 4.0.") }),
+      lateral: C.Biscoitinho("confiante", "Tudo aqui pode ser usado sem pagar. Bacana, né?") +
         C.Escolhas("", C.Botao("Voltar", { primario: true, centro: true, acao: "ir-inicio" })),
     });
   };
@@ -86,6 +119,7 @@
     acoes: {
       "ir-inicio": telaInicio,
       creditos: telaCreditos,
+      recursos: telaRecursos,
       jogar: telaCarregando,
       "proxima-fala": proximaFala,
     },
