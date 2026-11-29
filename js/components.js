@@ -58,7 +58,15 @@
       <input class="campo__input" id="${esc(id)}" name="${esc(id)}" type="${esc(tipo)}" placeholder="${esc(placeholder)}" autocomplete="off">
     </label>`;
 
-  const Etiqueta = (texto, { acao = "" } = {}) =>
+  // O estado aparece escrito (Ligada/Desligada), não só na cor.
+  const Interruptor = ({ id, rotulo, detalhe = "", sim = "Ligada", nao = "Desligada", variante = "" }) => `
+    <label class="interruptor${variante ? ` interruptor--${esc(variante)}` : ""}" for="${esc(id)}">
+      <input class="interruptor__input" id="${esc(id)}" name="${esc(id)}" type="checkbox" role="switch">
+      <span class="interruptor__rotulo">${esc(rotulo)}${detalhe ? `<small class="interruptor__detalhe">${esc(detalhe)}</small>` : ""}</span>
+      <span class="interruptor__estado" data-sim="${esc(sim)}" data-nao="${esc(nao)}" aria-hidden="true"></span>
+    </label>`;
+
+  const Etiqueta =(texto, { acao = "" } = {}) =>
     `<button type="button" class="etiqueta"${acao ? ` data-acao="${esc(acao)}"` : ""}>${esc(texto)}</button>`;
 
   const Lista = (itens) => `<ol class="lista">${itens.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>`;
@@ -100,5 +108,5 @@
 
   const Dica = (texto) => `<p class="dica"><b>Dica:</b> ${esc(texto)}</p>`;
 
-  window.Confia = { esc, Tela, Topo, Card, Titulo, Texto, Mensagem, Endereco, Biscoitinho, Botao, Escolhas, Campo, Etiqueta, Lista, Medidor, Logo, Capa, Creditos, Carregando, Dica, Aviso, EMOCOES };
+  window.Confia = { esc, Tela, Topo, Card, Titulo, Texto, Mensagem, Endereco, Biscoitinho, Botao, Escolhas, Campo, Interruptor, Etiqueta,Lista, Medidor, Logo, Capa, Creditos, Carregando, Dica, Aviso, EMOCOES };
 })();
