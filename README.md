@@ -29,12 +29,14 @@ Trabalho desenvolvido para a disciplina **IMD0530 - Software Livre, Educação e
 index.html            página do jogo, carrega os scripts na ordem
 css/style.css         estilos
 js/components.js      componentes de tela
-js/sons.js            sons gerados no código
+js/sons.js            sons gerados no código e música de fundo
+js/narrador.js        narração de acessibilidade (botão 🗣️)
 js/motor.js           estado da partida, migalhas, Biscoitinho e cliques
 js/fases/             uma fase por arquivo (0-prologo.js, 1-conta.js, ...)
 js/main.js            ponto de partida
 assets/               imagens
 docs/                 ideia do jogo e roteiro das fases
+tools/narracao/       gera os áudios da narração com o Piper
 componentes.html      vitrine dos componentes
 estilos/linear.html   mockup do fluxo linear
 ```
@@ -74,6 +76,7 @@ O jogo usa apenas recursos gratuitos, com crédito aos autores:
 
 - **Música de fundo:** "Playful" (Playful Music), de andriih, via [Pixabay](https://pixabay.com/), sob a [Licença de Conteúdo do Pixabay](https://pixabay.com/service/license-summary/). Detalhes em [assets/audio/CREDITOS.md](assets/audio/CREDITOS.md).
 - **Efeitos sonoros:** gerados no código (`js/sons.js`), sem arquivos de terceiros.
+- **Narração (botão 🗣️):** gerada com o [Piper](https://github.com/OHF-Voice/piper1-gpl), software livre que roda no computador, com a voz pt_BR-faber-medium. Os áudios ficam em `assets/audio/narracao/`. Para gerar de novo depois de mudar textos, veja [tools/narracao/LEIAME.md](tools/narracao/LEIAME.md).
 
 ## Licença
 

@@ -1,0 +1,4 @@
+# Narração: a voz do Piper (63 MB) e o ambiente Python ficam só na máquina de quem gera os áudios.
+tools/narracao/vozes/
+tools/narracao/.venv/
+__pycache__/
