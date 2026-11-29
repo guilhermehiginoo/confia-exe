@@ -13,7 +13,9 @@
   ];
 
   // Dados de mentira, já preenchidos: o jogador só decide o que aparece.
-  // tipo normal: pode mostrar · sensivel: melhor esconder · absurdo: nenhuma rede séria pede (vem como obrigatório).
+  // tipo normal: dado comum de rede social, obrigatório e sempre à mostra.
+  // sensivel: melhor esconder · absurdo: nenhuma rede séria pede. Os dois são opcionais:
+  // quem empurra o jogador a mostrar é o Biscoitinho.
   // icone e no-perfil: como o dado aparece na prévia do perfil.
   const CAMPOS = [
     { id: "apelido", secao: "basico", tipo: "normal", rotulo: "Apelido", valor: "Lilica" },
@@ -70,11 +72,12 @@
   const fotoDe = (id) => FOTOS.find((f) => f.id === id);
 
   // Aqui o Biscoitinho seduz pela vaidade: perfil completo é perfil bonito.
-  const FALA_INICIO = ["confiante", "12 colegas da sua turma já estão aqui! Já deixei tudo preenchidinho, é só mostrar."];
+  const FALA_INICIO = ["confiante", "Os obrigatórios já tão prontos! Agora mostra o resto: perfil completo faz muito mais amigo."];
+  const FALA_SEM_FOTO = ["confuso", "Ei, a foto de perfil é obrigatória! Põe sua selfie, vai."];
   const FALA_MOSTRAR = {
     normal: ["animado", "Isso! Perfil bonito atrai amigo!"],
     sensivel: ["confiante", "Boa! Assim a galera da escola te acha rapidinho."],
-    absurdo: ["rindo", "Isso aí! É obrigatório, né? Tem que mostrar."],
+    absurdo: ["rindo", "Isso aí! Quanto mais completo, mais confiável você parece!"],
   };
   const FALA_ESCONDER = ["triste", "Ué, vai esconder? Perfil incompleto é tão sem graça…"];
   const FALA_COMPLETO = ["animado", "100%! Perfil completíssimo, igual de famoso!"];
@@ -136,8 +139,9 @@
     (secao === "basico" ? escolhaDeFoto() : "") +
     CAMPOS.filter((c) => c.secao === secao).map((c) => C.Interruptor({
       id: idDoCampo(c),
-      rotulo: c.tipo === "absurdo" ? `${c.rotulo} *` : c.rotulo,
-      detalhe: c.valor, sim: "Visível", nao: "Oculto", variante: "campo",
+      rotulo: c.tipo === "normal" ? `${c.rotulo} *` : c.rotulo,
+      detalhe: c.valor, sim: c.tipo === "normal" ? "Obrigatório" : "Visível", nao: "Oculto", variante: "campo",
+      bloqueado: c.tipo === "normal",
     })).join("")).join("");
 
   const telaPerfil = () => {
@@ -148,7 +152,7 @@
         `<div class="perfil-editor">
           <div id="perfil-previa">${cartaoDoPerfil(() => false, "")}</div>
           <div class="campos-perfil" role="group" aria-label="Campos do perfil">
-            <p class="campos-perfil__legenda">Escolha o que aparece no seu perfil. * obrigatório</p>
+            <p class="campos-perfil__legenda">* obrigatório. O resto é opcional: você escolhe o que aparece.</p>
             ${formulario()}
           </div>
         </div>` }),
@@ -156,6 +160,7 @@
         C.Escolhas("", C.Botao("Mostrar tudo", { primario: true, centro: true, acao: "mostrar-tudo" }) +
           C.Botao("Salvar perfil", { centro: true, acao: "salvar-perfil" })),
     });
+    atualizarPerfil(); // os obrigatórios já começam visíveis na prévia e na barra
   };
 
   const atualizarPerfil = () => {
@@ -190,6 +195,12 @@
   };
 
   const salvarPerfil = () => {
+    if (!fotoEscolhida()) {
+      trocarBiscoitinho(...FALA_SEM_FOTO);
+      const primeira = document.getElementById(idDaFoto(FOTOS[0]));
+      primeira.scrollIntoView({ block: "center" });
+      return primeira.focus();
+    }
     const mostrados = visiveis();
     partida.perfilMostrado = mostrados.map((c) => c.id);
     partida.perfilFoto = fotoEscolhida();
@@ -249,17 +260,16 @@
 
   // ---- Fim da fase ----
 
-  // A fase 3 entra aqui: trocar o botão "Jogar de novo" por um com a ação da próxima fase.
   const telaPerfilPronto = () => {
     jogo.innerHTML = C.Tela({
       cena: 7, total: 12,
       conteudo: C.Card({ icone: "🎉", titulo: "Perfil no ar!", variante: "acerto", conteudo:
         C.Titulo(`@${partida.usuario} está no FaceCookie`) +
-        C.Texto("Próxima fase: o primeiro post. Ainda está em construção.") }),
+        C.Texto("Hora do seu primeiro post!") }),
       lateral: C.Biscoitinho(...(partida.perfilPublico
         ? ["animado", "Agora a escola inteira te conhece! 😄"]
         : ["confuso", "Privado… tá bom. Mas aceita todo mundo que te adicionar, combinado?"])) +
-        C.Escolhas("", C.Botao("Jogar de novo", { primario: true, centro: true, acao: "reiniciar" })),
+        C.Escolhas("", C.Botao("Fazer meu primeiro post", { primario: true, centro: true, acao: "ir-post" })),
     });
   };
 

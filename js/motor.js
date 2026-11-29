@@ -8,6 +8,7 @@
     leuTermos: false, aceitouTermos: false, leitorAtento: false, clausulasAchadas: [],
     perfilMostrado: [], perfilPublico: false, // ids dos campos que o jogador deixou visíveis
     perfilFoto: "", // gato, selfie ou paisagem
+    postFoto: "", postLegenda: "", postLocalizacao: false, aceitouDesconhecido: false,
     coracoes: 0, // 1 por fase bem resolvida, usados na batalha final
     migalhas: [],
   };

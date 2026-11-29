@@ -112,7 +112,7 @@ Todos os campos vêm com **dados fictícios já preenchidos**. Para cada um, o j
 | Sensíveis (melhor esconder) | Nome completo, data de nascimento completa, cidade, escola, telefone |
 | Absurdos (nenhuma rede séria pede) | CPF ou foto do documento, senha do e-mail "pra achar amigos", endereço completo, nome da mãe, cartão dos pais "pro selo verificado", localização sempre ligada, turma e horário de saída da escola |
 
-Os campos absurdos vêm com asterisco de "obrigatório", mas dá pra pular.
+Os campos normais (apelido, foto de perfil, bio e interesses) são **obrigatórios**, como em qualquer rede social, e já aparecem. Os sensíveis e os absurdos são **opcionais**: é o Biscoitinho que insiste pro jogador mostrar ("perfil completo faz muito mais amigo"). Na foto de perfil, ele empurra a selfie em vez do gato ou da paisagem.
 
 Por último: **perfil público ou privado?** "Privado é coisa de quem tem algo a esconder, kkk."
 
