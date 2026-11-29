@@ -1,13 +1,14 @@
-// Sons gerados no código (Web Audio): sem arquivos e sem direitos autorais.
+// Efeitos gerados no código (Web Audio): sem arquivos e sem direitos autorais.
+// A música de fundo é um arquivo do Pixabay; créditos em assets/audio/CREDITOS.md.
 (function () {
   let ctx = null;
   let mudo = false;
   try { mudo = localStorage.getItem("confia-mudo") === "1"; } catch {}
 
-  // O navegador só libera áudio depois de um clique, então o contexto nasce no primeiro som.
+  // O contexto nasce cedo (pra já decodificar a música), mas só toca depois do primeiro clique.
   const tom = ({ tipo = "square", de, ate = de, dur = 0.08, vol = 0.06, atraso = 0 }) => {
     if (mudo) return;
-    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+    contexto();
     const t = ctx.currentTime + atraso;
     const osc = ctx.createOscillator();
     const ganho = ctx.createGain();
@@ -20,6 +21,68 @@
     osc.start(t);
     osc.stop(t + dur);
   };
+
+  // Música de fundo em loop, tocada pela Web Audio (e não por <audio>) por dois motivos:
+  // o loop fica sem buraco, e dá pra cortar os ~3,7 s de silêncio do fim da faixa.
+  // O arquivo começa a baixar e decodificar assim que a página abre; o som só sai
+  // depois do primeiro toque ou tecla, que é quando o navegador libera o áudio.
+  const VOLUME_MUSICA = 0.4;
+  const musica = { buffer: null, fonte: null, ganho: null, liberada: false };
+
+  const contexto = () => (ctx ??= new (window.AudioContext || window.webkitAudioContext)());
+
+  // Onde o som de verdade acaba: o loop volta pro começo logo depois disso.
+  const fimDoSom = (buffer) => {
+    const canais = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c));
+    for (let i = buffer.length - 1; i > 0; i -= 1) {
+      if (canais.some((d) => Math.abs(d[i]) > 0.005)) return Math.min(buffer.duration, i / buffer.sampleRate + 0.05);
+    }
+    return buffer.duration;
+  };
+
+  const carregando = fetch("assets/audio/playful-andriih.mp3")
+    .then((r) => r.arrayBuffer())
+    .then((dados) => contexto().decodeAudioData(dados))
+    .then((buffer) => { musica.buffer = buffer; })
+    .catch(() => {}); // sem música o jogo segue normal
+
+  const tocarMusica = () => {
+    if (!musica.liberada || mudo || document.hidden) return;
+    const c = contexto();
+    c.resume();
+    if (musica.fonte || !musica.buffer) return;
+    musica.ganho = c.createGain();
+    musica.ganho.gain.value = VOLUME_MUSICA;
+    musica.ganho.connect(c.destination);
+    musica.fonte = c.createBufferSource();
+    musica.fonte.buffer = musica.buffer;
+    musica.fonte.loop = true;
+    musica.fonte.loopEnd = fimDoSom(musica.buffer);
+    musica.fonte.connect(musica.ganho);
+    musica.fonte.start();
+  };
+
+  const pararMusica = () => {
+    musica.fonte?.stop();
+    musica.fonte = null;
+  };
+
+  const liberarMusica = () => {
+    musica.liberada = true;
+    contexto().resume();
+    tocarMusica();
+    carregando.then(tocarMusica); // se o primeiro toque vier antes de terminar de carregar
+    removeEventListener("pointerdown", liberarMusica);
+    removeEventListener("keydown", liberarMusica);
+  };
+  addEventListener("pointerdown", liberarMusica);
+  addEventListener("keydown", liberarMusica);
+  // Aba escondida: o áudio pausa e volta de onde parou quando o jogador retorna.
+  document.addEventListener("visibilitychange", () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend();
+    else if (!mudo) ctx.resume();
+  });
 
   const Som = {
     clique: () => tom({ de: 520, ate: 780, dur: 0.06 }),
@@ -36,8 +99,11 @@
     },
     conquista: () => [523, 659, 784, 1047].forEach((de, i) => tom({ tipo: "triangle", de, dur: 0.16, vol: 0.09, atraso: i * 0.08 })),
     get mudo() { return mudo; },
+    get tocandoMusica() { return Boolean(musica.fonte) && ctx?.state === "running"; },
     alternar() {
       mudo = !mudo;
+      if (mudo) pararMusica();
+      else tocarMusica();
       try { localStorage.setItem("confia-mudo", mudo ? "1" : "0"); } catch {}
       return mudo;
     },

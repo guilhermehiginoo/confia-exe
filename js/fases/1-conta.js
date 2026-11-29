@@ -51,7 +51,7 @@
 
   const telaCadastro = () => {
     jogo.innerHTML = C.Tela({
-      cena: 1, total: 12,
+      cena: 1, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: "🍪", titulo: "Criar conta no FaceCookie", conteudo:
         C.Dica("isto é um jogo. Invente seu usuário e sua senha, não use os de verdade.") +
         C.Campo({ id: "usuario", rotulo: "Usuário", placeholder: "ex.: gato_veloz" }) +
@@ -115,7 +115,7 @@
 
   const telaVerificacao = () => {
     jogo.innerHTML = C.Tela({
-      cena: 2, total: 12,
+      cena: 2, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: "🔐", titulo: "Verificação em duas etapas", conteudo:
         C.Texto("Quando alguém entrar na sua conta por um aparelho novo, o FaceCookie pede também um código enviado pro seu celular.") +
         C.Texto("Assim, só a senha não basta pra invadir.") +
@@ -186,7 +186,7 @@
 
   const telaTermos = ({ lendo = false } = {}) => {
     jogo.innerHTML = C.Tela({
-      cena: 3, total: 12,
+      cena: 3, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: "📜", titulo: "Termos de uso", selo: "47 páginas", conteudo: lendo
         ? `<p class="lupa" role="status">${textoDaLupa()}</p><div class="termos" tabindex="0">${listaDeClausulas()}<p>… e mais 46 páginas.</p></div>`
         : C.Texto("Para usar o FaceCookie, você precisa aceitar os Termos de Uso e a Política de Privacidade.") }),
@@ -242,7 +242,7 @@
 
   const telaContaCriada = () => {
     jogo.innerHTML = C.Tela({
-      cena: 4, total: 12,
+      cena: 4, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: "🎉", titulo: "Conta criada!", variante: "acerto", conteudo:
         C.Titulo(`Bem-vindo ao FaceCookie, @${partida.usuario}`) +
         // A dica é só pra quem leu: quem aceitou direto vê a lição no dossiê do final.

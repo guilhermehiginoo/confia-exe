@@ -46,7 +46,7 @@
 
   const telaNovoPost = () => {
     jogo.innerHTML = C.Tela({
-      cena: 8, total: 12,
+      cena: 8, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: "📸", titulo: "Novo post", selo: "seu primeiro!", conteudo: `
         <fieldset class="fotos post-fotos">
           <legend>Foto</legend>
@@ -151,7 +151,7 @@
 
   const telaFeed = ({ vendoGamer = false } = {}) => {
     jogo.innerHTML = C.Tela({
-      cena: 9, total: 12,
+      cena: 9, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: vendoGamer ? "🎮" : "🏠", titulo: vendoGamer ? "Perfil de Gamer_Pro_17" : "Início", conteudo: vendoGamer
         ? `<div class="feed">${perfilDoGamer()}</div>` + C.Etiqueta("← Voltar", { acao: "fechar-gamer" })
         : `<div class="feed">${pedido()}<p class="notificacao">👤 <b>${LUCAS.usuario}</b> começou a seguir você</p>${post()}</div>` }),
@@ -172,17 +172,16 @@
 
   // ---- Fim da fase ----
 
-  // A fase 4 entra aqui: trocar o botão "Jogar de novo" por um com a ação da próxima fase.
   const telaPostPronto = () => {
     jogo.innerHTML = C.Tela({
-      cena: 10, total: 12,
+      cena: 10, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: "🎉", titulo: "Primeiro post no ar!", variante: "acerto", conteudo:
         C.Titulo(partida.aceitouDesconhecido ? "Você tem um amigo novo: Gamer_Pro_17" : "Pedido recusado") +
-        C.Texto("Próxima fase: a mensagem do desconhecido. Ainda está em construção.") }),
+        C.Texto("📩 Você tem uma mensagem nova.") }),
       lateral: C.Biscoitinho(...(partida.aceitouDesconhecido
         ? ["animado", "Viu? Já tem amigo novo! O Gamer_Pro_17 parece gente boa."]
         : ["confuso", "Recusou… tá bom. Mas se ele mandar mensagem, responde, tá?"])) +
-        C.Escolhas("", C.Botao("Jogar de novo", { primario: true, centro: true, acao: "reiniciar" })),
+        C.Escolhas("", C.Botao("Ver mensagem", { primario: true, centro: true, acao: "ir-mensagem" })),
     });
   };
 
