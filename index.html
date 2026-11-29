@@ -11,9 +11,12 @@
 <body>
   <div id="jogo"></div>
   <div class="avisos" id="avisos" aria-live="polite"></div>
-  <button type="button" class="som" id="som" aria-pressed="true" aria-label="Som">🔊</button>
+  <button type="button" class="som" id="som" aria-pressed="true" aria-label="Efeitos sonoros">🔊</button>
+  <button type="button" class="som musica" id="musica" aria-pressed="true" aria-label="Música">🎵</button>
+  <button type="button" class="som narrador" id="narrador" aria-pressed="false" aria-label="Narração: ler a tela em voz alta">🗣️</button>
   <script src="js/components.js"></script>
   <script src="js/sons.js"></script>
+  <script src="js/narrador.js"></script>
   <script src="js/motor.js"></script>
   <!-- Uma fase por arquivo. Fase nova entra aqui, antes do main.js. -->
   <script src="js/fases/0-prologo.js"></script>
