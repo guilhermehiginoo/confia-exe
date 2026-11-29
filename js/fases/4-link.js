@@ -199,11 +199,11 @@
       cena: 13, total: CENAS,
       conteudo: C.Card({ icone: r ? "🛡️" : "🌧️", titulo: r ? "Golpe evitado" : "Saindo da chuva de spam", variante: r ? r.variante : (partida.spamCliques ? "erro" : "acerto"), conteudo:
         (r ? C.Titulo(r.titulo) + C.Texto(r.texto) + C.Dica("pressa, prêmio grátis e remetente desconhecido são os sinais mais comuns de golpe.") : conteudoDoSpam()) +
-        C.Texto("Próxima fase: o pedido do Lucas. Ainda está em construção.") }),
+        C.Texto("💬 O Lucas te mandou uma mensagem.") }),
       lateral: C.Biscoitinho(...(r ? r.biscoitinho : partida.spamCliques
         ? ["rindo", "Kkkk, quanta coisa legal você clicou!"]
         : ["triste", "Fechou tudo… que sem graça."])) +
-        C.Escolhas("", C.Botao("Jogar de novo", { primario: true, centro: true, acao: "reiniciar" })),
+        C.Escolhas("", C.Botao("Ver mensagem do Lucas", { primario: true, centro: true, acao: "ir-lucas" })),
     });
     if (como !== "spam") return;
     // As migalhas do spam chegam juntas, num aviso só, quando a chuva acaba.

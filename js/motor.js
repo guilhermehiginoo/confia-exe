@@ -10,6 +10,7 @@
     perfilFoto: "", // gato, selfie ou paisagem
     postFoto: "", postLegenda: "", postLocalizacao: false, aceitouDesconhecido: false,
     clicouLink: false, bloqueouGamer: false, spamCliques: 0, entregouSenhaSpam: false, deuPermissaoSpam: false,
+    ligouLucas: false, enviouCodigo: false, enviouPix: false,
     coracoes: 0, // 1 por fase bem resolvida, usados na batalha final
     migalhas: [],
   };
