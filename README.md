@@ -68,6 +68,13 @@ REA em HTML, CSS e JS puro.
 - Os nomes de ações e campos são compartilhados entre as fases: um nome repetido gera erro no console.
 - Guarde em `partida` o que outra fase vai precisar, e use `migalha(id, licao)` nas escolhas arriscadas (ou `guardarMigalhas([{ id, licao }, ...])` para várias com um aviso só).
 
+## Recursos de terceiros
+
+O jogo usa apenas recursos gratuitos, com crédito aos autores:
+
+- **Música de fundo:** "Playful" (Playful Music), de andriih, via [Pixabay](https://pixabay.com/), sob a [Licença de Conteúdo do Pixabay](https://pixabay.com/service/license-summary/). Detalhes em [assets/audio/CREDITOS.md](assets/audio/CREDITOS.md).
+- **Efeitos sonoros:** gerados no código (`js/sons.js`), sem arquivos de terceiros.
+
 ## Licença
 
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Texto completo em [LICENSE](LICENSE).
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Texto completo em [LICENSE](LICENSE). A licença vale para o código, os textos e as imagens do Confia?; os recursos de terceiros listados acima seguem a licença de origem.
