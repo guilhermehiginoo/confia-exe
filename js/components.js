@@ -59,9 +59,10 @@
     </label>`;
 
   // O estado aparece escrito (Ligada/Desligada), não só na cor.
-  const Interruptor = ({ id, rotulo, detalhe = "", sim = "Ligada", nao = "Desligada", variante = "" }) => `
+  // bloqueado: já vem ligado e não dá pra desligar (campo obrigatório).
+  const Interruptor = ({ id, rotulo, detalhe = "", sim = "Ligada", nao = "Desligada", variante = "", bloqueado = false }) => `
     <label class="interruptor${variante ? ` interruptor--${esc(variante)}` : ""}" for="${esc(id)}">
-      <input class="interruptor__input" id="${esc(id)}" name="${esc(id)}" type="checkbox" role="switch">
+      <input class="interruptor__input" id="${esc(id)}" name="${esc(id)}" type="checkbox" role="switch"${bloqueado ? " checked disabled" : ""}>
       <span class="interruptor__rotulo">${esc(rotulo)}${detalhe ? `<small class="interruptor__detalhe">${esc(detalhe)}</small>` : ""}</span>
       <span class="interruptor__estado" data-sim="${esc(sim)}" data-nao="${esc(nao)}" aria-hidden="true"></span>
     </label>`;
