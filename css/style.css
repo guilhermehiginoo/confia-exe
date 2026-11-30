@@ -442,7 +442,6 @@ img {
 }
 
 .dica {
-  max-width: 320px;
   background: var(--lilas);
   border: var(--borda);
   padding: 12px;
