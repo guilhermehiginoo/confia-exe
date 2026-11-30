@@ -568,17 +568,22 @@ img {
     align-content: safe center;
     justify-content: center;
     column-gap: 56px;
-    padding: 40px;
+    padding: 24px 40px;
   }
 
   .tela__lateral {
     display: contents;
   }
 
+  /* Card alto rola por dentro e os botões embaixo dele nunca saem da tela.
+     O respiro à direita e embaixo é pra sombra do card não ser cortada. */
   .tela__conteudo {
     grid-column: 1;
     grid-row: 1;
-    padding: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 8px 8px 0;
     gap: 20px;
   }
 
@@ -587,9 +592,11 @@ img {
     overflow: auto;
   }
 
+  /* min-height 0: o Biscoitinho não empurra a linha dos botões pra baixo. */
   .biscoitinho {
     grid-column: 2;
     grid-row: 1 / span 2;
+    min-height: 0;
     align-self: center;
     flex-direction: column;
     align-items: center;
@@ -631,7 +638,7 @@ img {
   .escolhas {
     grid-column: 1;
     grid-row: 2;
-    margin-top: 28px;
+    margin-top: 20px;
     padding: 0;
     background: none;
     border-top: 0;
