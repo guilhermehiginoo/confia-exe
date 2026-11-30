@@ -223,6 +223,8 @@ O FaceCookie começa a falhar: o feed se enche de farelos e o Biscoitinho aparec
 
 Por turnos (código em `js/fases/6-final.js`), em tela cheia como jogo de turno: a arena ocupa a tela, com o Biscoitão em cima à direita e o jogador de costas embaixo à esquerda (`assets/jogador/costas.svg`, imagem provisória com selo TESTE até chegar a arte final), cada um com sua barra. Embaixo fica o painel de comando: a fala do Biscoitão e o resultado de um lado, a pergunta e as defesas do outro. A arena encolhe pra o painel inteiro caber: no computador nenhum botão fica abaixo da dobra.
 
+Antes do primeiro ataque, a arena abre com "Como funciona a luta": quatro linhas sobre o dano dos dois lados (acertou, ele perde 1 de vida; errou, você perde 1 coração, ou 2 no ataque turbinado) e o botão "Começar a luta". Na revanche essa explicação não volta.
+
 O jogador começa com **2 corações + 1 por fase bem resolvida**. A cada turno o Biscoitão carrega o golpe, o nome do ataque aparece grande e o ataque (o ícone dele) voa e para na frente do jogador; as defesas só destravam quando ele chega. Acertar rebate o ataque, que acerta o Biscoitão e tira 1 de vida; errar faz o ataque acertar o jogador (a arena treme e o dano sobe flutuando), custa corações e ele ataca de novo, sem a opção errada. Cada resposta mostra o porquê.
 
 **Transições:** na revelação, o Biscoitinho treme, alterna entre o normal e o do mal, a tela apaga (escuro, sem clarão) e ele surge como Biscoitão. No K.O., o golpe volta, a arena treme, só o Biscoitão pisca (devagar, menos de 3 vezes por segundo), desmancha em farelo e aparece um "K.O.!" antes do Final Farelo. Com movimento reduzido não há animação, só as trocas de imagem com pausas curtas.

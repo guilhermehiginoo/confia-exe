@@ -161,6 +161,7 @@
     ".fala",
     ".ataque__nome",
     ".defesas legend",
+    ".regras li",
   ].join(", ");
 
   // A tela inteira: título, textos principais e a fala do Biscoitinho, depois as opções.
