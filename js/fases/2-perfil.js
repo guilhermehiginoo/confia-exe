@@ -248,7 +248,7 @@
     jogo.innerHTML = C.Tela({
       cena: 6, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: vendo ? "👀" : "🔒", titulo: vendo ? "Como um desconhecido vê" : "Quem pode ver seu perfil?", conteudo: vendo
-        ? previaDoDesconhecido() + C.Etiqueta("← Voltar", { acao: "fechar-previa" })
+        ? C.Etiqueta("← Voltar", { acao: "fechar-previa" }) + previaDoDesconhecido() // Voltar em cima: a prévia é longa
         : C.Texto("Público: qualquer pessoa no FaceCookie vê tudo o que você mostrou.") +
           C.Texto("Privado: só quem você aceitar como amigo.") +
           C.Etiqueta("👀 Ver como um desconhecido vê", { acao: "ver-como-desconhecido" }) }),

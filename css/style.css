@@ -1776,6 +1776,11 @@ img {
     max-height: max(200px, calc(100dvh - 440px));
   }
 
+  /* Perfil do gamer: o Voltar fica em cima da lista, então ela rola um pouco antes. */
+  .card__corpo:has(> [data-acao="fechar-gamer"]) .feed {
+    max-height: max(200px, calc(100dvh - 380px));
+  }
+
   .spam-area {
     height: max(280px, calc(100dvh - 400px));
   }
