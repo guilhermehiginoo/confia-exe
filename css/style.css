@@ -1516,7 +1516,22 @@ img {
   }
 
   .post-fotos .post-img {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1;
+  }
+
+  /* "✔ escolhida" vira selo no canto: escolher a foto não aumenta o card. */
+  .post-fotos .foto:has(:checked)::after {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 1px 5px;
+    background: var(--tinta);
+    color: var(--branco);
+  }
+
+  /* Legendas lado a lado: a chave de localização cabe sem rolar o card. */
+  .legendas {
+    grid-template-columns: 1fr 1fr;
   }
 
   .feed {
