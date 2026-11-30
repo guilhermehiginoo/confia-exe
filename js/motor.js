@@ -100,19 +100,38 @@
 
   jogo.addEventListener("input", (e) => entradas[e.target.id]?.(e));
 
-  // Dois botões: efeitos sonoros e música, cada um liga e desliga sozinho.
-  const botaoEfeitos = document.getElementById("som");
-  const botaoMusica = document.getElementById("musica");
-  const mostrarSom = () => {
-    botaoEfeitos.textContent = C.Som.mudoEfeitos ? "🔇" : "🔊";
-    botaoEfeitos.setAttribute("aria-pressed", !C.Som.mudoEfeitos);
-    botaoEfeitos.title = C.Som.mudoEfeitos ? "Efeitos sonoros desligados" : "Efeitos sonoros ligados";
-    botaoMusica.setAttribute("aria-pressed", !C.Som.mudoMusica);
-    botaoMusica.title = C.Som.mudoMusica ? "Música desligada" : "Música ligada";
+  // ⚙️ Configurações: volume dos sons dos botões, da música e da narração. Muda na hora e fica salvo.
+  // Cada volume tem a barra e as setinhas ◀ ▶ pro ajuste fino, de 5 em 5%.
+  // O "?." segura um index.html antigo em cache (sem a caixa) sem derrubar o jogo.
+  const config = document.getElementById("config-dialogo");
+  const VOLUMES = [["efeitos", "🔊 Sons dos botões", "dos sons dos botões"], ["musica", "🎵 Música", "da música"], ["narracao", "🗣️ Narração", "da narração"]];
+  const PASSO = 5;
+  const volumes = document.getElementById("config-volumes");
+  if (volumes) volumes.innerHTML = VOLUMES.map(([tipo, rotulo, de]) => `
+    <label class="config__volume" for="volume-${tipo}">${rotulo}</label>
+    <div class="config__linha">
+      <button type="button" class="config__seta" data-tipo="${tipo}" data-passo="-${PASSO}" aria-label="Diminuir o volume ${de}">◀</button>
+      <input type="range" id="volume-${tipo}" min="0" max="100" step="${PASSO}" value="${C.Som.volume(tipo)}">
+      <button type="button" class="config__seta" data-tipo="${tipo}" data-passo="${PASSO}" aria-label="Aumentar o volume ${de}">▶</button>
+      <output for="volume-${tipo}">${C.Som.volume(tipo)}%</output>
+    </div>`).join("");
+  const mudarVolume = (tipo, valor) => {
+    const input = document.getElementById(`volume-${tipo}`);
+    input.value = valor;
+    C.Som.definirVolume(tipo, Number(input.value)); // o input já prende entre 0 e 100
+    input.parentElement.querySelector("output").value = `${input.value}%`;
+    if (tipo === "efeitos") C.Som.clique(); // pra ouvir como ficou
   };
-  botaoEfeitos.addEventListener("click", () => { C.Som.alternarEfeitos(); mostrarSom(); C.Som.clique(); });
-  botaoMusica.addEventListener("click", () => { C.Som.alternarMusica(); mostrarSom(); C.Som.clique(); });
-  mostrarSom();
+  volumes?.addEventListener("input", (e) => mudarVolume(e.target.id.replace("volume-", ""), e.target.value));
+  volumes?.addEventListener("click", (e) => {
+    const seta = e.target.closest(".config__seta");
+    if (!seta) return;
+    const { tipo, passo } = seta.dataset;
+    mudarVolume(tipo, Number(document.getElementById(`volume-${tipo}`).value) + Number(passo));
+  });
+  document.getElementById("config")?.addEventListener("click", () => { C.Som.clique(); config.showModal(); });
+  // Clicar fora da caixa também fecha.
+  config?.addEventListener("click", (e) => { if (e.target === config) config.close(); });
 
   // Total de cenas do jogo inteiro, pra barra de progresso do topo. A última é a revisão (fase 6).
   const CENAS = 21;

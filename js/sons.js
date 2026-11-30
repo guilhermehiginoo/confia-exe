@@ -2,20 +2,22 @@
 // As músicas são arquivos de fora (Pixabay e OpenGameArt); créditos em assets/audio/CREDITOS.md.
 (function () {
   let ctx = null;
-  // Música e efeitos se silenciam separados. "confia-mudo" é do botão único antigo: vale pros dois.
-  const lerMudo = (chave) => {
+  // Volume dos efeitos, da música e da narração, de 0 a 1, escolhido em ⚙️ Configurações (0 = desligado).
+  // Quem desligou efeitos ou música no botão antigo de mudo ("confia-mudo-…") continua sem som.
+  const lerVolume = (tipo) => {
     try {
-      const valor = localStorage.getItem(chave) ?? localStorage.getItem("confia-mudo");
-      return valor === "1";
-    } catch { return false; }
+      const salvo = localStorage.getItem(`confia-volume-${tipo}`);
+      if (salvo !== null) return Math.min(1, Math.max(0, Number(salvo) / 100 || 0));
+      if (tipo === "narracao") return 1;
+      return (localStorage.getItem(`confia-mudo-${tipo}`) ?? localStorage.getItem("confia-mudo")) === "1" ? 0 : 1;
+    } catch { return 1; }
   };
-  const salvarMudo = (chave, mudo) => { try { localStorage.setItem(chave, mudo ? "1" : "0"); } catch {} };
-  let mudoEfeitos = lerMudo("confia-mudo-efeitos");
-  let mudoMusica = lerMudo("confia-mudo-musica");
+  const volume = { efeitos: lerVolume("efeitos"), musica: lerVolume("musica"), narracao: lerVolume("narracao") };
+  let ganhoNarracao = null;
 
   // O contexto nasce cedo (pra já decodificar a música), mas só toca depois do primeiro clique.
   const tom = ({ tipo = "square", de, ate = de, dur = 0.08, vol = 0.06, atraso = 0 }) => {
-    if (mudoEfeitos) return;
+    if (!volume.efeitos) return;
     contexto();
     const t = ctx.currentTime + atraso;
     const osc = ctx.createOscillator();
@@ -23,7 +25,7 @@
     osc.type = tipo;
     osc.frequency.setValueAtTime(de, t);
     osc.frequency.exponentialRampToValueAtTime(ate, t + dur);
-    ganho.gain.setValueAtTime(vol, t);
+    ganho.gain.setValueAtTime(vol * volume.efeitos, t);
     ganho.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     osc.connect(ganho).connect(ctx.destination);
     osc.start(t);
@@ -71,12 +73,12 @@
     .then((dados) => contexto().decodeAudioData(dados))
     .catch(() => null)])); // sem o arquivo, o golpe só fica mudo
   const tocarGolpe = (nome, vol = 0.9) => {
-    if (mudoEfeitos) return;
+    if (!volume.efeitos) return;
     golpes[nome].then((buffer) => {
       if (!buffer) return;
       const fonte = contexto().createBufferSource();
       const ganho = ctx.createGain();
-      ganho.gain.value = vol;
+      ganho.gain.value = vol * volume.efeitos;
       fonte.buffer = buffer;
       fonte.connect(ganho).connect(ctx.destination);
       fonte.start();
@@ -84,13 +86,13 @@
   };
 
   const tocarMusica = () => {
-    if (!musica.liberada || mudoMusica || document.hidden) return;
+    if (!musica.liberada || !volume.musica || document.hidden) return;
     const c = contexto();
     c.resume();
     const buffer = musica.buffers[musica.faixa];
     if (musica.fonte || !buffer) return;
     musica.ganho = c.createGain();
-    musica.ganho.gain.value = VOLUME_MUSICA;
+    musica.ganho.gain.value = VOLUME_MUSICA * volume.musica;
     musica.ganho.connect(c.destination);
     musica.fonte = c.createBufferSource();
     musica.fonte.buffer = buffer;
@@ -141,7 +143,7 @@
     acertou: () => tocarGolpe("soco"),
     apanhou: () => tocarGolpe("pancada"),
     nocaute: () => tocarGolpe("nocaute", 1),
-    // Troca a música de fundo ("fundo" ou "chefe"), respeitando o botão 🎵.
+    // Troca a música de fundo ("fundo" ou "chefe"), no volume escolhido.
     faixa(nome) {
       if (musica.faixa === nome) return;
       musica.faixa = nome;
@@ -150,25 +152,30 @@
       baixar(nome).then(tocarMusica);
     },
     conquista: () => [523, 659, 784, 1047].forEach((de, i) => tom({ tipo: "triangle", de, dur: 0.16, vol: 0.09, atraso: i * 0.08 })),
-    get mudoEfeitos() { return mudoEfeitos; },
-    get mudoMusica() { return mudoMusica; },
+    // Volume em %, de 0 a 100: "efeitos" (cliques e golpes), "musica" ou "narracao".
+    volume: (tipo) => Math.round(volume[tipo] * 100),
     // Enquanto o narrador fala, a música abaixa pra não atrapalhar.
     abaixarMusica(sim) {
       if (!musica.ganho || !ctx) return;
-      musica.ganho.gain.setTargetAtTime(sim ? VOLUME_MUSICA * 0.3 : VOLUME_MUSICA, ctx.currentTime, 0.15);
+      const normal = VOLUME_MUSICA * volume.musica;
+      musica.ganho.gain.setTargetAtTime(sim ? normal * 0.3 : normal, ctx.currentTime, 0.15);
+    },
+    // O <audio> do narrador passa pela Web Audio pra ter volume: no iPhone, audio.volume não muda nada.
+    conectarNarracao(el) {
+      const c = contexto();
+      ganhoNarracao = c.createGain();
+      ganhoNarracao.gain.value = volume.narracao;
+      c.createMediaElementSource(el).connect(ganhoNarracao).connect(c.destination);
     },
     get tocandoMusica() { return Boolean(musica.fonte) && ctx?.state === "running"; },
-    alternarEfeitos() {
-      mudoEfeitos = !mudoEfeitos;
-      salvarMudo("confia-mudo-efeitos", mudoEfeitos);
-      return mudoEfeitos;
-    },
-    alternarMusica() {
-      mudoMusica = !mudoMusica;
-      if (mudoMusica) pararMusica();
+    definirVolume(tipo, pct) {
+      volume[tipo] = Math.min(100, Math.max(0, pct)) / 100;
+      try { localStorage.setItem(`confia-volume-${tipo}`, Math.round(volume[tipo] * 100)); } catch {}
+      if (tipo === "narracao" && ganhoNarracao) ganhoNarracao.gain.value = volume.narracao;
+      if (tipo !== "musica") return;
+      if (!volume.musica) pararMusica();
+      else if (musica.ganho && musica.fonte) musica.ganho.gain.setTargetAtTime(VOLUME_MUSICA * volume.musica, ctx.currentTime, 0.05);
       else tocarMusica();
-      salvarMudo("confia-mudo-musica", mudoMusica);
-      return mudoMusica;
     },
   };
 
