@@ -208,7 +208,7 @@
     if (como !== "spam") return;
     // As migalhas do spam chegam juntas, num aviso só, quando a chuva acaba.
     guardarMigalhas([
-      ...Array.from({ length: partida.spamCliques }, (_, i) => ({ id: `spam-clique-${i + 1}`, licao: LICOES.clique })),
+      partida.spamCliques && { id: "spam-clique", titulo: partida.spamCliques > 1 ? `Clicou ${partida.spamCliques} vezes dentro de pop-ups` : "Clicou dentro de um pop-up", licao: LICOES.clique },
       partida.entregouSenhaSpam && { id: "spam-senha", licao: LICOES.senha },
       partida.deuPermissaoSpam && { id: "spam-permissao", licao: LICOES.permissao },
     ].filter(Boolean));
