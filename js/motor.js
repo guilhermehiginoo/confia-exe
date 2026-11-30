@@ -114,7 +114,7 @@
   botaoMusica.addEventListener("click", () => { C.Som.alternarMusica(); mostrarSom(); C.Som.clique(); });
   mostrarSom();
 
-  // Total de cenas do jogo inteiro, pra barra de progresso do topo. Ajustar quando as fases finais existirem.
+  // Total de cenas do jogo inteiro, pra barra de progresso do topo. A última é a revisão (fase 6).
   const CENAS = 21;
 
   C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha, guardarMigalhas, CENAS };
