@@ -305,15 +305,32 @@
 
   const batalha = { vida: 0, vidaMax: 0, coracoes: 0, coracoesMax: 0, fila: [], turno: 0, opcoes: [], fim: false };
 
-  const iniciarBatalha = () => {
+  // regras: na primeira luta, a arena abre com a explicação do dano antes do primeiro ataque.
+  const iniciarBatalha = ({ regras = false } = {}) => {
     batalha.vidaMax = batalha.vida = vidaDoChefe(partida.migalhas.length);
     batalha.coracoesMax = batalha.coracoes = CORACOES_BASE + partida.coracoes;
     // Primeiro os ataques turbinados: ele bate onde você deu brecha.
     const turbinados = ATAQUES.filter(migalhaDoAtaque);
     batalha.fila = [...embaralhar(turbinados), ...embaralhar(ATAQUES.filter((a) => !migalhaDoAtaque(a)))].slice(0, batalha.vidaMax);
     batalha.turno = 0;
+    if (regras) return telaRegras();
     telaTurno();
   };
+
+  // Com a arena à vista: a explicação aponta pra barra de vida dele e pros seus corações.
+  const telaRegras = () => telaBatalha({
+    cena: 18,
+    fala: "Vamos ver quanto você aguenta!",
+    comando:
+      `<p class="ataque__nome">⚔️ Como funciona a luta</p>` +
+      `<ul class="regras">
+        <li>🛡️ Ele ataca e você escolhe a defesa.</li>
+        <li>✅ <b>Acertou:</b> o golpe volta e ele perde 1 de vida.</li>
+        <li>❌ <b>Errou:</b> você perde 1 ❤️, ou 2 se o ataque usar uma migalha sua.</li>
+        <li>🏆 Zerou a vida dele, você vence. Acabaram seus ❤️, ele vence.</li>
+      </ul>` +
+      C.Botao("⚔️ Começar a luta", { primario: true, centro: true, acao: "comecar-luta" }),
+  });
 
   // ---- Tempo das animações ----
   // Cada tela nova invalida os passos agendados da anterior (revanche, troca de tela no meio do golpe).
@@ -420,7 +437,7 @@
     const p = soltar(`projetil${turbo ? " projetil--turbo" : ""}`, icone, ponto(chefe(), 0.35, 0.5));
     void p.offsetWidth;
     p.classList.add("projetil--pronto");
-    mover(p, ponto(jogador(), 1.05, 0.2));
+    mover(p, ponto(jogador(), 1.3, 0.25)); // à frente e à direita, sem cobrir o personagem
     C.Som.lancar();
   };
 
@@ -489,6 +506,9 @@
     atacar({ icone: a.icone, nome: a.nome, turbo: Boolean(m) });
   };
 
+  // No celular as defesas somem quando sai o resultado: a escolha aparece escrita nele.
+  const escolha = (opcao) => `<span class="veredito__escolha">Sua defesa: ${esc(opcao.texto)}</span>`;
+
   const mostrarResultado = (html) => { jogo.querySelector(".painel__resultado").innerHTML = html; };
 
   const mostrarSeguir = (texto, acao) => {
@@ -512,7 +532,7 @@
         dano(chefe(), "-1");
         atualizarPlacar();
         trocarBiscoitinho("golpe", batalha.vida > 0 ? "AI! Isso doeu! Mas eu tenho outros truques…" : "N-não… minha vida acabou?! Ainda tenho um último truque!");
-        mostrarResultado(`<p class="veredito veredito--certo"><b>✅ Defendeu! O golpe voltou pra ele.</b> ${esc(opcao.porque)}</p>`);
+        mostrarResultado(`<p class="veredito veredito--certo">${escolha(opcao)}<b>✅ Defendeu! O golpe voltou pra ele.</b> ${esc(opcao.porque)}</p>`);
         batalha.vida > 0 ? mostrarSeguir("Próximo turno →", "proximo-turno") : mostrarSeguir("⚔️ Golpe final →", "golpe-final");
       });
     }
@@ -521,7 +541,7 @@
     botao.classList.add("defesa--errada");
     travarTudo();
     acertarJogador(perdeu);
-    mostrarResultado(`<p class="veredito"><b>💥 Menos ${perdeu} ${perdeu > 1 ? "corações" : "coração"}.</b> ${esc(opcao.porque)}</p>`);
+    mostrarResultado(`<p class="veredito">${escolha(opcao)}<b>💥 Menos ${perdeu} ${perdeu > 1 ? "corações" : "coração"}.</b> ${esc(opcao.porque)}</p>`);
     if (batalha.coracoes === 0) {
       batalha.fim = true;
       trocarBiscoitinho("mal", "Acabaram seus corações! Suas migalhas são MINHAS!");
@@ -530,8 +550,16 @@
         mostrarSeguir("Continuar →", "fim-derrota");
       });
     }
-    trocarBiscoitinho("mal", "Hahaha! Errou! Lá vai de novo!");
-    depois(700, () => atacar({ icone: a.icone, turbo: perdeu > 1 }));
+    trocarBiscoitinho("mal", "Hahaha! Errou! Prepara que lá vem de novo!");
+    depois(500, () => mostrarSeguir("🛡️ Defender de novo", "defender-de-novo"));
+  };
+
+  // Depois de errar, o jogador lê o porquê no seu tempo e só então ele ataca de novo.
+  const defenderDeNovo = () => {
+    const a = ataqueAtual();
+    mostrarResultado("");
+    trocarBiscoitinho("mal", "Lá vai de novo!");
+    atacar({ icone: a.icone, turbo: Boolean(migalhaDoAtaque(a)) });
   };
 
   const proximoTurno = () => {
@@ -569,6 +597,7 @@
   };
 
   const aceitarCookies = () => {
+    travarTudo(); // até o próximo ataque chegar: senão Personalizar abre e logo fica travado
     aceites += 1;
     batalha.coracoes = Math.max(0, batalha.coracoes - 1);
     acertarJogador(1);
@@ -625,6 +654,7 @@
 
   const nocaute = () => {
     travarTudo();
+    arenaEl().scrollIntoView({ block: "nearest" }); // o K.O. tem que estar na tela
     jogo.querySelector(".banner-cookies")?.classList.add("banner-cookies--fechado");
     mostrarResultado(`<p class="veredito veredito--certo"><b>✅ Rastreamento desligado!</b> O último truque dele não funcionou.</p>`);
     lancar("🍪");
@@ -746,9 +776,11 @@
       "ir-revelacao": telaRevelacao,
       "proxima-revelacao": proximaRevelacao,
       "ir-dossie": telaDossie,
-      "iniciar-batalha": iniciarBatalha,
+      "iniciar-batalha": () => iniciarBatalha({ regras: true }),
+      "comecar-luta": () => telaTurno(),
       defender,
       "proximo-turno": proximoTurno,
+      "defender-de-novo": defenderDeNovo,
       "golpe-final": telaBanner,
       "aceitar-cookies": aceitarCookies,
       "personalizar-cookies": personalizarCookies,
