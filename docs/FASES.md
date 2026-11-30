@@ -213,9 +213,30 @@ O FaceCookie começa a falhar: o feed se enche de farelos e o Biscoitinho aparec
 | 5 | Código do SMS enviado |
 | 5 | Pix enviado |
 
+### Migalhas e truques
+
+- Uma migalha por **decisão**, não por clique: o perfil guarda uma por seção ("Mostrou no perfil: Bairro, Escola e Turma") e o spam guarda uma só, com a contagem. Antes, "Mostrar tudo" valia 12 migalhas e já deixava o chefe no máximo na fase 2.
+- No dossiê, cada migalha mostra só o que ele anotou e o **truque** que funcionou (Comodidade, Preguiça, Pressão social, Vaidade, Pressa, Medo, Amizade). As lições ficam na revisão, dentro de cada fase.
+- Na revisão, "Os truques que pegaram você" explica só os que funcionaram; os outros aparecem numa linha.
+
 ## A batalha final
 
-Por turnos. O jogador começa com **2 corações + 1 por fase bem resolvida**. O Biscoitão ataca e o jogador escolhe entre três defesas. Acertar tira um pedaço dele; errar custa um coração e o ataque se repete.
+Por turnos (código em `js/fases/6-final.js`), em tela cheia como jogo de turno: a arena ocupa a tela, com o Biscoitão em cima à direita e o jogador de costas embaixo à esquerda (`assets/jogador/costas.svg`, imagem provisória com selo TESTE até chegar a arte final), cada um com sua barra. Embaixo fica o painel de comando: a fala do Biscoitão e o resultado de um lado, a pergunta e as defesas do outro. A arena encolhe pra o painel inteiro caber: no computador nenhum botão fica abaixo da dobra.
+
+O jogador começa com **2 corações + 1 por fase bem resolvida**. A cada turno o Biscoitão carrega o golpe, o nome do ataque aparece grande e o ataque (o ícone dele) voa e para na frente do jogador; as defesas só destravam quando ele chega. Acertar rebate o ataque, que acerta o Biscoitão e tira 1 de vida; errar faz o ataque acertar o jogador (a arena treme e o dano sobe flutuando), custa corações e ele ataca de novo, sem a opção errada. Cada resposta mostra o porquê.
+
+**Transições:** na revelação, o Biscoitinho treme, alterna entre o normal e o do mal, a tela apaga (escuro, sem clarão) e ele surge como Biscoitão. No K.O., o golpe volta, a arena treme, só o Biscoitão pisca (devagar, menos de 3 vezes por segundo), desmancha em farelo e aparece um "K.O.!" antes do Final Farelo. Com movimento reduzido não há animação, só as trocas de imagem com pausas curtas.
+
+As opções erradas são erros que gente de verdade comete ("se tem cadeado, é seguro", "Lia@2012!" tem símbolo), não bobagens fáceis de descartar. Quem perde pode pedir **revanche**: a batalha recomeça com os corações cheios.
+
+Sons de golpe (soco, pancada e nocaute) são arquivos CC0 do OpenGameArt, em `assets/audio/efeitos/`.
+
+**As besteiras deixam o chefe mais forte:**
+- Vida do Biscoitão = **4 + 1 por migalha**, no máximo 10. O dossiê mostra essa conta antes da luta.
+- **Ataque turbinado:** quando o ataque usa uma migalha do jogador (ex.: senha fraca → Senha Relâmpago), ele vem primeiro, avisa qual migalha usou e tira **2 corações**.
+- São 10 ataques, um por tema das fases: os 5 abaixo e mais Invasão de Outro Aparelho (duas etapas), Juntador de Pistas (perfil), Foto Fofoqueira (post), Amigo Fantasma (desconhecido) e Pix da Pressa.
+
+O Biscoitinho do Mal usa `assets/biscoitinho/web/mal.png` (original em `mal.jpeg`, fundo tirado com `tools/remover-fundo.swift`). A cada acerto na batalha ele aparece levando o golpe (`golpe.png`), e no Final Farelo, rachado e tonto (`derrotado.png`). O fundo dessas duas foi tirado só onde o branco encosta na borda, pra manter estrelinhas, farelos e o brilho.
 
 | Ataque | Defesa certa |
 |---|---|

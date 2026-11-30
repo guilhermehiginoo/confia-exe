@@ -3,7 +3,8 @@
   console.assert(esc('<a href="x">') === "&lt;a href=&quot;x&quot;&gt;", "esc quebrou");
 
   const PASTA_BISCOITINHO = "assets/biscoitinho/web/";
-  const EMOCOES = ["animado", "bravo", "confiante", "confuso", "nervoso", "rindo", "sono", "surpreso", "timido", "triste"];
+  // Chefe do final: "mal" é a pose normal, "golpe" quando o jogador acerta, "derrotado" quando o jogador vence.
+  const EMOCOES = ["animado", "bravo", "confiante", "confuso", "nervoso", "rindo", "sono", "surpreso", "timido", "triste", "mal", "golpe", "derrotado"];
 
   const Tela = ({ cena, total, conteudo, lateral = "" }) => `
     <div class="tela">

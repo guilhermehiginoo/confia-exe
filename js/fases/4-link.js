@@ -51,8 +51,9 @@
         C.Mensagem("mano, sorteio de skin lendária, corre 😱") +
         `<button type="button" class="mensagem mensagem--link" data-acao="abrir-link">🔗 ${C.esc(LINK_TEXTO)}</button>` +
         C.Mensagem("só vale por 10 min, eu ja peguei a minha") +
-        `<div class="investigar">${C.Etiqueta("🔍 Ver o endereço do link", { acao: "ver-endereco" })}${C.Etiqueta(`🌐 Abrir o site oficial do ${JOGO}`, { acao: "ver-site-oficial" })}</div>` +
-        `<div id="pistas" class="pistas" aria-live="polite"></div></div>` }),
+        `<div id="pistas" class="pistas" aria-live="polite"></div></div>` +
+        // Fora da conversa, que rola: os botões de investigar ficam sempre à vista.
+        `<div class="investigar">${C.Etiqueta("🔍 Ver o endereço do link", { acao: "ver-endereco" })}${C.Etiqueta(`🌐 Abrir o site oficial do ${JOGO}`, { acao: "ver-site-oficial" })}</div>` }),
       lateral: C.Biscoitinho(...FALA_MENSAGEM) +
         C.Escolhas("", C.Botao("Abrir link", { primario: true, centro: true, acao: "abrir-link" }) +
           C.Botao("Bloquear e denunciar", { centro: true, acao: "bloquear-gamer" })),
@@ -208,7 +209,7 @@
     if (como !== "spam") return;
     // As migalhas do spam chegam juntas, num aviso só, quando a chuva acaba.
     guardarMigalhas([
-      ...Array.from({ length: partida.spamCliques }, (_, i) => ({ id: `spam-clique-${i + 1}`, licao: LICOES.clique })),
+      partida.spamCliques && { id: "spam-clique", titulo: partida.spamCliques > 1 ? `Clicou ${partida.spamCliques} vezes dentro de pop-ups` : "Clicou dentro de um pop-up", licao: LICOES.clique },
       partida.entregouSenhaSpam && { id: "spam-senha", licao: LICOES.senha },
       partida.deuPermissaoSpam && { id: "spam-permissao", licao: LICOES.permissao },
     ].filter(Boolean));

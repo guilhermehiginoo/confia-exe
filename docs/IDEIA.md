@@ -49,6 +49,7 @@ Tudo no jogo (falas, botões, posts, lições) é escrito pra esse público:
 - Dá **uma dica verdadeira** no começo (instalar atualizações) para ganhar a confiança do jogador antes dos conselhos ruins.
 - Reage às escolhas: comemora quando o jogador cai, fica emburrado quando o jogador se protege.
 - Tem 10 expressões prontas em `assets/biscoitinho/web/`: animado, bravo, confiante, confuso, nervoso, rindo, sono, surpreso, tímido e triste.
+- Na revelação vira o **Biscoitinho do Mal** (`mal.png`), o chefe da batalha final.
 
 ## Identidade visual
 

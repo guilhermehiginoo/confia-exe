@@ -159,13 +159,15 @@
     ".card__corpo .alerta-conta",
     ".card__corpo .pedido",
     ".fala",
+    ".ataque__nome",
+    ".defesas legend",
   ].join(", ");
 
   // A tela inteira: título, textos principais e a fala do Biscoitinho, depois as opções.
   // Listas longas (cláusulas, campos do perfil, caixas de spam) são lidas quando recebem o foco.
   const textosDaTela = () => {
     const textos = [...jogo.querySelectorAll(LER_NA_TELA)].flatMap(partes);
-    const opcoes = [...jogo.querySelectorAll(".escolhas button, .capa__acoes button")].map((b) => b.textContent);
+    const opcoes = [...jogo.querySelectorAll(".escolhas button, .capa__acoes button, .defesa")].map((b) => b.textContent);
     return opcoes.length ? [...textos, "Opções:", ...opcoes] : textos;
   };
   const lerTela = () => falar(textosDaTela());
