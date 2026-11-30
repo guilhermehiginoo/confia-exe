@@ -2250,9 +2250,11 @@ img {
 }
 
 /* Em tela larga os lutadores não vão pros cantos: ficam a no máximo ~1100px um do outro. */
+/* Camadas da arena, de trás pra frente: farelo 1, jogador 2, ataque 3, placas 4, dano 5, anúncio 6.
+   O farelo do K.O. fica sempre atrás do jogador. */
 .arena__info {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   width: min(46%, 260px);
   display: grid;
   gap: 4px;
@@ -2300,6 +2302,7 @@ img {
 
 .arena__jogador {
   position: absolute;
+  z-index: 2;
   left: max(6%, calc(50% - 520px));
   bottom: -3%;
   height: 70%;
@@ -2491,7 +2494,7 @@ img {
 /* Número de dano subindo. */
 .dano {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   left: var(--x);
   top: var(--y);
   transform: translate(-50%, -50%);
@@ -2505,7 +2508,7 @@ img {
 /* Nome do golpe, e o K.O. no fim. */
 .anuncio {
   position: absolute;
-  z-index: 5;
+  z-index: 6;
   left: var(--x);
   top: var(--y);
   width: max-content;
