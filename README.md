@@ -29,7 +29,7 @@ Trabalho desenvolvido para a disciplina **IMD0530 - Software Livre, Educação e
 index.html            página do jogo, carrega os scripts na ordem
 css/style.css         estilos
 js/components.js      componentes de tela
-js/sons.js            sons gerados no código e música de fundo
+js/sons.js            sons gerados no código e músicas (fundo e batalha final)
 js/narrador.js        narração de acessibilidade (botão 🗣️)
 js/motor.js           estado da partida, migalhas, Biscoitinho e cliques
 js/fases/             uma fase por arquivo (0-prologo.js, 1-conta.js, ...)
@@ -74,8 +74,11 @@ REA em HTML, CSS e JS puro.
 
 O jogo usa apenas recursos gratuitos, com crédito aos autores:
 
-- **Música de fundo:** "Playful" (Playful Music), de andriih, via [Pixabay](https://pixabay.com/), sob a [Licença de Conteúdo do Pixabay](https://pixabay.com/service/license-summary/). Detalhes em [assets/audio/CREDITOS.md](assets/audio/CREDITOS.md).
-- **Efeitos sonoros:** gerados no código (`js/sons.js`), sem arquivos de terceiros.
+- **Música de fundo:** "Playful" (Playful Music), de andriih, via [Pixabay](https://pixabay.com/), sob a [Licença de Conteúdo do Pixabay](https://pixabay.com/service/license-summary/).
+- **Música da batalha final:** "Hard Boss Battle 1", de MintoDog, via [OpenGameArt](https://opengameart.org/content/hard-boss-battle-1), em domínio público ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). Mesmo sem exigir, damos o crédito ao autor.
+- Detalhes das duas músicas em [assets/audio/CREDITOS.md](assets/audio/CREDITOS.md).
+- **Golpes da batalha final:** soco de Iwan "qubodup" Gabovitch e pancadas de Independent.nu, via [OpenGameArt](https://opengameart.org/content/37-hitspunches), em domínio público (CC0).
+- **Outros efeitos sonoros:** gerados no código (`js/sons.js`), sem arquivos de terceiros.
 - **Narração (botão 🗣️):** gerada com o [Piper](https://github.com/OHF-Voice/piper1-gpl), software livre que roda no computador, com a voz pt_BR-faber-medium. Os áudios ficam em `assets/audio/narracao/`. Para gerar de novo depois de mudar textos, veja [tools/narracao/LEIAME.md](tools/narracao/LEIAME.md).
 
 ## Licença

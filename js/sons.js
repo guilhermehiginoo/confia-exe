@@ -1,5 +1,5 @@
-// Efeitos gerados no código (Web Audio): sem arquivos e sem direitos autorais.
-// A música de fundo é um arquivo do Pixabay; créditos em assets/audio/CREDITOS.md.
+// Efeitos gerados no código (Web Audio), menos os golpes da batalha final, que são arquivos CC0.
+// As músicas são arquivos de fora (Pixabay e OpenGameArt); créditos em assets/audio/CREDITOS.md.
 (function () {
   let ctx = null;
   // Música e efeitos se silenciam separados. "confia-mudo" é do botão único antigo: vale pros dois.
@@ -35,7 +35,11 @@
   // O arquivo começa a baixar e decodificar assim que a página abre; o som só sai
   // depois do primeiro toque ou tecla, que é quando o navegador libera o áudio.
   const VOLUME_MUSICA = 0.4;
-  const musica = { buffer: null, fonte: null, ganho: null, liberada: false };
+  const FAIXAS = {
+    fundo: "assets/audio/playful-andriih.mp3",
+    chefe: "assets/audio/hard-boss-battle-mintodog.mp3", // batalha final
+  };
+  const musica = { faixa: "fundo", buffers: {}, baixando: {}, fonte: null, ganho: null, liberada: false };
 
   const contexto = () => (ctx ??= new (window.AudioContext || window.webkitAudioContext)());
 
@@ -48,24 +52,50 @@
     return buffer.duration;
   };
 
-  const carregando = fetch("assets/audio/playful-andriih.mp3")
+  // Cada faixa baixa uma vez só. Sem música o jogo segue normal.
+  const baixar = (nome) => (musica.baixando[nome] ??= fetch(FAIXAS[nome])
     .then((r) => r.arrayBuffer())
     .then((dados) => contexto().decodeAudioData(dados))
-    .then((buffer) => { musica.buffer = buffer; })
-    .catch(() => {}); // sem música o jogo segue normal
+    .then((buffer) => { musica.buffers[nome] = buffer; })
+    .catch(() => {}));
+  baixar("fundo");
+
+  // Golpes da batalha final: arquivos CC0 do OpenGameArt, pequenos, carregados logo de cara.
+  const GOLPES = {
+    soco: "assets/audio/efeitos/soco.mp3", // o jogador acerta o chefe
+    pancada: "assets/audio/efeitos/pancada.mp3", // o jogador leva o golpe
+    nocaute: "assets/audio/efeitos/nocaute.mp3", // o acerto que zera a vida do chefe
+  };
+  const golpes = Object.fromEntries(Object.entries(GOLPES).map(([nome, url]) => [nome, fetch(url)
+    .then((r) => r.arrayBuffer())
+    .then((dados) => contexto().decodeAudioData(dados))
+    .catch(() => null)])); // sem o arquivo, o golpe só fica mudo
+  const tocarGolpe = (nome, vol = 0.9) => {
+    if (mudoEfeitos) return;
+    golpes[nome].then((buffer) => {
+      if (!buffer) return;
+      const fonte = contexto().createBufferSource();
+      const ganho = ctx.createGain();
+      ganho.gain.value = vol;
+      fonte.buffer = buffer;
+      fonte.connect(ganho).connect(ctx.destination);
+      fonte.start();
+    });
+  };
 
   const tocarMusica = () => {
     if (!musica.liberada || mudoMusica || document.hidden) return;
     const c = contexto();
     c.resume();
-    if (musica.fonte || !musica.buffer) return;
+    const buffer = musica.buffers[musica.faixa];
+    if (musica.fonte || !buffer) return;
     musica.ganho = c.createGain();
     musica.ganho.gain.value = VOLUME_MUSICA;
     musica.ganho.connect(c.destination);
     musica.fonte = c.createBufferSource();
-    musica.fonte.buffer = musica.buffer;
+    musica.fonte.buffer = buffer;
     musica.fonte.loop = true;
-    musica.fonte.loopEnd = fimDoSom(musica.buffer);
+    musica.fonte.loopEnd = fimDoSom(buffer);
     musica.fonte.connect(musica.ganho);
     musica.fonte.start();
   };
@@ -79,7 +109,7 @@
     musica.liberada = true;
     contexto().resume();
     tocarMusica();
-    carregando.then(tocarMusica); // se o primeiro toque vier antes de terminar de carregar
+    baixar(musica.faixa).then(tocarMusica); // se o primeiro toque vier antes de terminar de carregar
     removeEventListener("pointerdown", liberarMusica);
     removeEventListener("keydown", liberarMusica);
   };
@@ -104,6 +134,20 @@
     alerta: () => {
       tom({ tipo: "square", de: 740, dur: 0.09, vol: 0.05 });
       tom({ tipo: "square", de: 520, dur: 0.14, vol: 0.05, atraso: 0.1 });
+    },
+    // Golpes na batalha final.
+    // O ataque do Biscoitão voando (um "fiuuu" descendo).
+    lancar: () => tom({ tipo: "sawtooth", de: 900, ate: 180, dur: 0.3, vol: 0.04 }),
+    acertou: () => tocarGolpe("soco"),
+    apanhou: () => tocarGolpe("pancada"),
+    nocaute: () => tocarGolpe("nocaute", 1),
+    // Troca a música de fundo ("fundo" ou "chefe"), respeitando o botão 🎵.
+    faixa(nome) {
+      if (musica.faixa === nome) return;
+      musica.faixa = nome;
+      pararMusica();
+      tocarMusica();
+      baixar(nome).then(tocarMusica);
     },
     conquista: () => [523, 659, 784, 1047].forEach((de, i) => tom({ tipo: "triangle", de, dur: 0.16, vol: 0.09, atraso: i * 0.08 })),
     get mudoEfeitos() { return mudoEfeitos; },
