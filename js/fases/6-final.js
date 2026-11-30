@@ -580,6 +580,7 @@
   };
 
   const aceitarCookies = () => {
+    travarTudo(); // até o próximo ataque chegar: senão Personalizar abre e logo fica travado
     aceites += 1;
     batalha.coracoes = Math.max(0, batalha.coracoes - 1);
     acertarJogador(1);
