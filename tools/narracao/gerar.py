@@ -76,7 +76,7 @@ def parece_texto(s: str, de_html: bool = False) -> bool:
     """Separa o que é texto pro jogador de nomes de classe, ações, emoções e caminhos."""
     if len(s) < 2 or not re.search(r"[A-Za-zÀ-ÿ]", s):
         return False
-    if re.search(r"[{}=;]|\$\{|https?:|\.(js|png|mp3|css)\b|^[#.]", s):
+    if re.search(r"[{}=;]|\$\{|https?:|\.(js|png|mp3|css)\b|^[#.]|prefers-", s):  # prefers-: media query
         return False
     if re.fullmatch(r"(?:(?:checked|disabled|selected|hidden|readonly) ?)+", s):  # atributos HTML
         return False
@@ -115,8 +115,9 @@ def textos_do_literal(bruto: str) -> list[str]:
 
 
 def textos_do_arquivo(caminho: Path) -> list[str]:
-    # Mensagens de teste do console não são pro jogador.
-    codigo = "\n".join(l for l in caminho.read_text(encoding="utf-8").splitlines() if "console." not in l)
+    # Mensagens de teste do console e comentários não são pro jogador.
+    codigo = "\n".join(l for l in caminho.read_text(encoding="utf-8").splitlines()
+                       if "console." not in l and not l.lstrip().startswith("//"))
     achados = []
     for m in LITERAL.finditer(codigo):
         bruto = m.group(1) if m.group(1) is not None else m.group(2)
