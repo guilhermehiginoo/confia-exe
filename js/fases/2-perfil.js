@@ -58,6 +58,9 @@
       licao: "Cartão de crédito não tem nada a ver com selo de verificado. É golpe pra fazer compras." },
   ];
   const valorDe = (id) => CAMPOS.find((c) => c.id === id).valor;
+  // "a, b e c"
+  const listar = (itens) => itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens.at(-1)}` : itens[0];
+  console.assert(listar(["a", "b", "c"]) === "a, b e c" && listar(["a"]) === "a", "listar quebrou");
 
   // Foto de perfil: sempre aparece pra todo mundo, então a escolha é o que mostrar nela.
   // A selfie é a única que entrega quem você é.
@@ -207,7 +210,13 @@
     telaVisibilidade();
     guardarMigalhas([
       ...(partida.perfilFoto === "selfie" ? [{ id: "perfil-selfie", licao: LICAO_SELFIE }] : []),
-      ...mostrados.filter((c) => c.tipo !== "normal").map((c) => ({ id: `perfil-${c.id}`, licao: c.licao })),
+      // Uma migalha por seção, não por campo: um clique em "Mostrar tudo" não pode valer 12 migalhas.
+      ...SECOES.map(([secao]) => {
+        const campos = mostrados.filter((c) => c.secao === secao && c.tipo !== "normal");
+        if (!campos.length) return null;
+        const pior = campos.find((c) => c.tipo === "absurdo") ?? campos[0]; // a lição do dado mais grave
+        return { id: `perfil-${secao}`, titulo: `Mostrou no perfil: ${listar(campos.map((c) => c.rotulo))}`, licao: pior.licao };
+      }).filter(Boolean),
     ]);
   };
 
@@ -239,7 +248,7 @@
     jogo.innerHTML = C.Tela({
       cena: 6, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: vendo ? "👀" : "🔒", titulo: vendo ? "Como um desconhecido vê" : "Quem pode ver seu perfil?", conteudo: vendo
-        ? previaDoDesconhecido() + C.Etiqueta("← Voltar", { acao: "fechar-previa" })
+        ? C.Etiqueta("← Voltar", { acao: "fechar-previa" }) + previaDoDesconhecido() // Voltar em cima: a prévia é longa
         : C.Texto("Público: qualquer pessoa no FaceCookie vê tudo o que você mostrou.") +
           C.Texto("Privado: só quem você aceitar como amigo.") +
           C.Etiqueta("👀 Ver como um desconhecido vê", { acao: "ver-como-desconhecido" }) }),

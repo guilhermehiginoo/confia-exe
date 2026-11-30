@@ -442,7 +442,6 @@ img {
 }
 
 .dica {
-  max-width: 320px;
   background: var(--lilas);
   border: var(--borda);
   padding: 12px;
@@ -569,17 +568,22 @@ img {
     align-content: safe center;
     justify-content: center;
     column-gap: 56px;
-    padding: 40px;
+    padding: 24px 40px;
   }
 
   .tela__lateral {
     display: contents;
   }
 
+  /* Card alto rola por dentro e os botões embaixo dele nunca saem da tela.
+     O respiro à direita e embaixo é pra sombra do card não ser cortada. */
   .tela__conteudo {
     grid-column: 1;
     grid-row: 1;
-    padding: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 8px 8px 0;
     gap: 20px;
   }
 
@@ -588,9 +592,11 @@ img {
     overflow: auto;
   }
 
+  /* min-height 0: o Biscoitinho não empurra a linha dos botões pra baixo. */
   .biscoitinho {
     grid-column: 2;
     grid-row: 1 / span 2;
+    min-height: 0;
     align-self: center;
     flex-direction: column;
     align-items: center;
@@ -632,7 +638,7 @@ img {
   .escolhas {
     grid-column: 1;
     grid-row: 2;
-    margin-top: 28px;
+    margin-top: 20px;
     padding: 0;
     background: none;
     border-top: 0;
@@ -1510,7 +1516,49 @@ img {
   }
 
   .post-fotos .post-img {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 2 / 1;
+  }
+
+  /* Cadastro: usuário e senha lado a lado, pro medidor e a ajuda caberem sem rolar. */
+  .card__corpo:has(#usuario) {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .card__corpo:has(#usuario) > * {
+    grid-column: 1 / -1;
+  }
+
+  .card__corpo:has(#usuario) > [for="usuario"] {
+    grid-area: 2 / 1;
+  }
+
+  .card__corpo:has(#usuario) > .sugestoes {
+    grid-area: 3 / 1;
+  }
+
+  .card__corpo:has(#usuario) > [for="senha"] {
+    grid-area: 2 / 2;
+  }
+
+  .card__corpo:has(#usuario) > #forca {
+    grid-area: 3 / 2;
+  }
+
+  /* "✔ escolhida" vira selo no canto: escolher a foto não aumenta o card. */
+  .post-fotos .foto:has(:checked)::after {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 1px 5px;
+    background: var(--tinta);
+    color: var(--branco);
+  }
+
+  /* Legendas lado a lado: a chave de localização cabe sem rolar o card. */
+  .legendas {
+    grid-template-columns: 1fr 1fr;
   }
 
   .feed {
@@ -1728,6 +1776,16 @@ img {
     max-height: max(200px, calc(100dvh - 440px));
   }
 
+  /* Perfil do gamer: o Voltar fica em cima da lista, então ela rola um pouco antes. */
+  .card__corpo:has(> [data-acao="fechar-gamer"]) .feed {
+    max-height: max(200px, calc(100dvh - 380px));
+  }
+
+  /* Dossiê: a lista divide o card com a conta de força, então rola mais cedo. */
+  .feed:has(.dossie) {
+    max-height: max(150px, calc(100dvh - 480px));
+  }
+
   .spam-area {
     height: max(280px, calc(100dvh - 400px));
   }
@@ -1869,4 +1927,871 @@ img {
   .capa__acoes > :nth-child(3) {
     grid-column: 1 / -1;
   }
+}
+
+/* ---- Fase final: revelação, dossiê, batalha e finais ---- */
+
+/* Clima de chefe: o FaceCookie escurece quando o Biscoitinho do Mal aparece. */
+#jogo[data-clima="chefe"] .tela,
+#jogo[data-clima="chefe"] .tela__lateral {
+  background: radial-gradient(circle at 75% 40%, #7a1036 0, #3a0d24 45%, var(--tinta) 100%);
+}
+
+#jogo[data-clima="chefe"] .fala,
+#jogo[data-clima="chefe"] .fala::after {
+  background: #ffd6e0;
+}
+
+#jogo[data-clima="chefe"] .biscoitinho__img {
+  filter: drop-shadow(0 0 18px #ff3b6b) drop-shadow(5px 5px 0 var(--tinta));
+}
+
+@container (min-width: 900px) {
+  #jogo[data-clima="chefe"] .biscoitinho__img {
+    width: 290px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #jogo[data-clima="chefe"] .biscoitinho__img {
+    animation: ameacar 1.6s ease-in-out infinite;
+  }
+
+  .farelos {
+    animation: cair 2.4s ease-in infinite;
+  }
+
+  .banner-cookies__aceitar {
+    animation: crescer 10s ease-in forwards;
+  }
+}
+
+@keyframes ameacar {
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes golpe {
+  20% {
+    transform: translateX(-14px) rotate(-8deg);
+    filter: brightness(2.2) drop-shadow(5px 5px 0 var(--tinta));
+  }
+  60% {
+    transform: translateX(10px) rotate(5deg);
+  }
+}
+
+@keyframes cair {
+  from { transform: translateY(-6px); opacity: .4; }
+  to { transform: translateY(8px); opacity: 1; }
+}
+
+/* "Aceitar todos" cresce sozinho, e mais um pouco a cada clique. */
+@keyframes crescer {
+  to { transform: scale(1.12); }
+}
+
+.farelos {
+  margin: 0;
+  text-align: center;
+  letter-spacing: .3em;
+  font-size: 22px;
+}
+
+.dossie {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.dossie li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 3px solid var(--tinta);
+  background: #ffe3f8;
+}
+
+.dossie span {
+  font-size: .9em;
+}
+
+.forca {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: var(--borda);
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.forca p {
+  margin: 0;
+}
+
+.medidor--chefe .medidor__valor {
+  background: repeating-linear-gradient(-45deg, #ff3b6b 0 10px, var(--rosa) 10px 20px);
+  transition: width .4s;
+}
+
+.ataque__nome {
+  margin: 0;
+  font: 700 24px/1.1 var(--fonte-titulo);
+}
+
+.ataque__turbo {
+  margin: 0;
+  justify-self: start;
+  padding: 4px 8px;
+  border: 3px solid var(--tinta);
+  background: #ffe14d;
+  font-size: 15px;
+}
+
+.defesas {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.defesas legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font: 700 18px var(--fonte-titulo);
+}
+
+.defesa {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: var(--borda);
+  background: var(--branco);
+  box-shadow: 4px 4px 0 var(--tinta);
+  color: var(--tinta);
+  font: 600 16px/1.3 var(--fonte-texto);
+  text-align: left;
+  cursor: pointer;
+}
+
+.defesa:hover:not(:disabled) {
+  background: var(--lilas);
+}
+
+.defesa:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--tinta);
+}
+
+.defesa:focus-visible {
+  outline: 4px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+.defesa:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+/* Certo e errado aparecem escritos, não só na cor. */
+.defesa--certa:disabled {
+  opacity: 1;
+  background: var(--verde);
+}
+
+.defesa--certa::before {
+  content: "✅ ";
+}
+
+.defesa--errada {
+  text-decoration: line-through;
+  background: #ffe3f8;
+}
+
+.defesa--errada::before {
+  content: "❌ ";
+}
+
+.veredito {
+  margin: 0;
+  padding: 10px 12px;
+  border: 3px solid var(--tinta);
+  background: #ffe3f8;
+}
+
+.veredito--certo {
+  background: #d8f8e4;
+}
+
+.banner-cookies {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: var(--borda);
+  background: #fff7e8;
+  box-shadow: var(--sombra-g);
+}
+
+.banner-cookies p {
+  margin: 0;
+}
+
+.banner-cookies__titulo {
+  font: 700 22px var(--fonte-titulo);
+}
+
+.banner-cookies__botoes {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.banner-cookies__aceitar {
+  width: calc(100% + var(--aceites, 0) * 12px);
+  max-width: 100%;
+  font-size: calc(18px + var(--aceites, 0) * 4px);
+}
+
+/* Do jeito que muito banner faz: a saída boa é pequena e apagada. */
+.banner-cookies__discreto {
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 0;
+  background: none;
+  color: var(--apagado);
+  font: 500 14px var(--fonte-texto);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.banner-cookies__discreto:focus-visible {
+  outline: 4px solid var(--rosa);
+}
+
+.revisao {
+  padding: 4px 12px 10px;
+  border: 3px solid var(--tinta);
+  background: var(--branco);
+}
+
+.revisao summary small {
+  font: 500 14px var(--fonte-texto);
+  color: var(--apagado);
+}
+
+.revisao p {
+  margin: 8px 0 0;
+}
+
+.revisao__sabia {
+  padding: 8px 10px;
+  background: var(--lilas);
+}
+
+.selo-conquista {
+  margin: 0;
+  padding: 10px 12px;
+  border: 3px solid var(--tinta);
+  background: #ffe14d;
+  font-weight: 700;
+}
+
+/* ---- Batalha em tela cheia: arena em cima, painel de comando embaixo ----
+   A arena encolhe pra o painel inteiro caber: nenhum botão do turno fica abaixo da dobra. */
+
+.tela:has(.batalha) .tela__corpo {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.tela:has(.batalha) .tela__conteudo {
+  flex: 1 0 auto;
+  display: flex;
+  padding: 0;
+}
+
+.batalha {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Cenário provisório em CSS: o FaceCookie quebrado, com piso digital e dois pedestais. */
+.arena {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 170px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 26% 8% at 74% 66%, #ff3b6b66 0 55%, transparent 60%),
+    radial-gradient(ellipse 34% 9% at 25% 97%, #8b5cf699 0 55%, transparent 60%),
+    repeating-linear-gradient(90deg, #ffffff14 0 2px, transparent 2px 44px) bottom / 100% 42% no-repeat,
+    repeating-linear-gradient(#ffffff14 0 2px, transparent 2px 26px) bottom / 100% 42% no-repeat,
+    linear-gradient(#2a0f3d 0, #521545 58%, #1d0f33 58.5%, #2a0f3d);
+}
+
+/* Post do feed rachado, largado no fundo. */
+.arena::before {
+  content: "";
+  position: absolute;
+  left: 38%;
+  top: 12%;
+  width: 24%;
+  height: 30%;
+  border: 3px solid #ffffff40;
+  background: linear-gradient(115deg, transparent 48%, #ff9a3c80 49% 51%, transparent 52%), #ffffff12;
+  transform: rotate(-9deg);
+}
+
+/* Em tela larga os lutadores não vão pros cantos: ficam a no máximo ~1100px um do outro. */
+.arena__info {
+  position: absolute;
+  z-index: 2;
+  width: min(46%, 260px);
+  display: grid;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 3px solid var(--tinta);
+  background: var(--branco);
+  box-shadow: 3px 3px 0 var(--tinta);
+  font: 700 14px var(--fonte-titulo);
+}
+
+.arena__info--chefe {
+  left: max(10px, calc(50% - 560px));
+  top: 10px;
+}
+
+.arena__info--jogador {
+  right: max(10px, calc(50% - 560px));
+  bottom: 10px;
+}
+
+.arena__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arena__info .medidor {
+  gap: 6px;
+  font-size: 12px;
+}
+
+.arena__coracoes {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+#jogo .arena .arena__chefe {
+  position: absolute;
+  right: max(6%, calc(50% - 520px));
+  top: 7%;
+  width: auto;
+  height: 60%;
+  order: 0;
+}
+
+.arena__jogador {
+  position: absolute;
+  left: max(6%, calc(50% - 520px));
+  bottom: -3%;
+  height: 70%;
+  filter: drop-shadow(4px 4px 0 var(--tinta));
+}
+
+/* Perdeu: o jogador tomba e apaga. */
+.arena__jogador--caiu {
+  opacity: .55;
+  transform: rotate(-12deg) translateY(8%);
+}
+
+/* Painel de comando: fala do Biscoitão, o turno e o resultado. */
+.painel {
+  display: grid;
+  grid-template-areas: "fala" "comando" "resultado";
+  gap: 12px;
+  padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--tinta);
+  border-top: 4px solid #ff3b6b;
+  color: var(--branco);
+}
+
+.painel > .fala {
+  grid-area: fala;
+  color: var(--tinta);
+}
+
+.painel__comando {
+  grid-area: comando;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.painel__resultado {
+  grid-area: resultado;
+  display: grid;
+  gap: 10px;
+}
+
+.painel__resultado:empty {
+  display: none;
+}
+
+.painel .veredito,
+.painel .banner-cookies {
+  color: var(--tinta);
+}
+
+.ataque__turno {
+  display: inline-block;
+  padding: 0 6px;
+  background: #ff3b6b;
+  font: 600 13px/1.6 var(--fonte-titulo);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  vertical-align: middle;
+}
+
+.painel .ataque__nome {
+  font-size: 20px;
+}
+
+.painel .ataque__turbo {
+  color: var(--tinta);
+  font-size: 14px;
+}
+
+.painel .defesas legend {
+  margin-bottom: 8px;
+  color: var(--branco);
+}
+
+.painel .defesas {
+  gap: 8px;
+}
+
+.painel .defesa {
+  min-height: 46px;
+  padding: 8px 12px;
+}
+
+/* Fechado no K.O., sem mexer no tamanho do painel. */
+.banner-cookies--fechado {
+  visibility: hidden;
+}
+
+/* Banner no painel: chaves mais baixas pra caber tudo sem rolar. */
+.painel .banner-cookies {
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.painel .banner-cookies .interruptor {
+  min-height: 0;
+  padding: 6px 10px;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.painel .banner-cookies .interruptor__input {
+  width: 52px;
+  height: 28px;
+  background-size: 18px 18px;
+}
+
+.painel .banner-cookies .interruptor__detalhe {
+  font-size: 13px;
+}
+
+@container (min-width: 900px) {
+  .painel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "fala comando" "resultado comando";
+    align-items: start;
+    column-gap: 28px;
+    row-gap: 14px;
+    padding: 18px max(32px, calc(50% - 580px)) 20px;
+  }
+
+  .painel > .fala {
+    font-size: 17px;
+  }
+
+  /* Duas colunas de chaves no computador. */
+  .painel .banner-cookies:has(.interruptor) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .painel .banner-cookies__titulo,
+  .painel .banner-cookies > .botao {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A fala fica embaixo da arena, com o rabinho apontando pro Biscoitão. */
+.fala--arena {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+}
+
+.fala--arena::after {
+  content: "";
+  position: absolute;
+  left: auto;
+  right: 18%;
+  top: -16px;
+  bottom: auto;
+  width: 22px;
+  height: 22px;
+  background: inherit;
+  border-right: var(--borda);
+  border-bottom: var(--borda);
+  transform: rotate(225deg);
+}
+
+/* O ataque voando: sai do Biscoitão e para na frente do jogador. */
+.projetil {
+  position: absolute;
+  z-index: 3;
+  left: var(--x);
+  top: var(--y);
+  font-size: 44px;
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.4);
+  filter: drop-shadow(0 0 10px #ff3b6b) drop-shadow(3px 3px 0 var(--tinta));
+  pointer-events: none;
+}
+
+.projetil--pronto {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.projetil--turbo {
+  font-size: 56px;
+  filter: drop-shadow(0 0 14px #ffe14d) drop-shadow(0 0 6px #ff3b6b);
+}
+
+.projetil--acerta {
+  transform: translate(-50%, -50%) scale(1.5);
+}
+
+/* Número de dano subindo. */
+.dano {
+  position: absolute;
+  z-index: 4;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  font: 700 30px/1 var(--fonte-titulo);
+  color: var(--branco);
+  text-shadow: 3px 3px 0 var(--tinta), -2px -2px 0 var(--tinta), 2px -2px 0 var(--tinta), -2px 2px 0 var(--tinta);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Nome do golpe, e o K.O. no fim. */
+.anuncio {
+  position: absolute;
+  z-index: 5;
+  left: var(--x);
+  top: var(--y);
+  width: max-content;
+  max-width: 86%;
+  margin: 0;
+  display: grid;
+  padding: 8px 18px;
+  border: var(--borda);
+  background: #ffe14d;
+  box-shadow: var(--sombra-g);
+  color: var(--tinta);
+  font: 700 26px/1.1 var(--fonte-titulo);
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  pointer-events: none;
+}
+
+.anuncio small {
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #c2185b;
+}
+
+.anuncio--fica {
+  padding: 10px 34px;
+  background: var(--tinta);
+  border-color: #ffe14d;
+  color: #ffe14d;
+  font-size: 64px;
+}
+
+/* Farelo do Biscoitão no chão. */
+.farelo {
+  position: absolute;
+  z-index: 1;
+  border: 2px solid var(--tinta);
+  border-radius: 35% 45% 30% 50%;
+  background: #c47a2c;
+  transform: translate(-50%, -50%) rotate(var(--gira));
+}
+
+.farelo:nth-child(3n) {
+  background: #8a4f1d;
+}
+
+.farelo:nth-child(4n) {
+  background: #e8a956;
+}
+
+/* Some sem animação quando o movimento é reduzido. */
+#jogo .arena .arena__chefe--desmanchando {
+  opacity: 0;
+}
+
+@container (min-width: 900px) {
+  .projetil {
+    font-size: 60px;
+  }
+
+  .projetil--turbo {
+    font-size: 76px;
+  }
+
+  .dano {
+    font-size: 40px;
+  }
+
+  .anuncio {
+    font-size: 36px;
+  }
+
+  .anuncio--fica {
+    font-size: 96px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .investir {
+    animation: investir .45s ease-out;
+  }
+
+  .apanhou {
+    animation: apanhou .5s linear;
+  }
+
+  .arena__jogador--caiu {
+    transition: transform .6s ease-in, opacity .6s;
+  }
+
+  .tremendo {
+    animation: tremer .45s linear;
+  }
+
+  #jogo .biscoitinho__img.transformando {
+    animation: chacoalhar .14s linear infinite;
+  }
+
+  #jogo .biscoitinho__img.surgiu {
+    animation: surgiu .6s cubic-bezier(.2, 1.4, .4, 1);
+  }
+
+  .virada {
+    animation: virada 1.2s ease-in-out forwards;
+  }
+
+  #jogo .arena .arena__chefe.carregar {
+    animation: carregar .6s ease-in-out;
+  }
+
+  #jogo .arena .arena__chefe.levou-golpe {
+    animation: golpe .45s ease-out;
+  }
+
+  /* Pisca devagar (menos de 3 vezes por segundo) e só o Biscoitão, nunca a tela. */
+  #jogo .arena .arena__chefe--piscando {
+    animation: piscar 1.4s ease-in-out;
+  }
+
+  #jogo .arena .arena__chefe--desmanchando {
+    transform-origin: 50% 100%;
+    animation: desmanchar 1s ease-in forwards;
+  }
+
+  .projetil {
+    transition: left .45s ease-in, top .45s ease-in, transform .45s, opacity .2s;
+  }
+
+  .projetil--pronto {
+    animation: pairar .8s .5s ease-in-out infinite alternate;
+  }
+
+  .projetil--rebate,
+  .projetil--acerta {
+    transition-duration: .35s;
+    animation: none;
+  }
+
+  .projetil--rebate {
+    transform: translate(-50%, -50%) scale(1.2) rotate(-200deg);
+  }
+
+  .dano {
+    animation: subir 1.1s ease-out forwards;
+  }
+
+  .anuncio {
+    animation: anunciar 1.4s ease-out forwards;
+  }
+
+  .anuncio--fica {
+    animation: anunciar-fica .5s cubic-bezier(.2, 1.6, .4, 1) both;
+  }
+
+  .farelo {
+    animation: farelo-cai .7s cubic-bezier(.5, 0, 1, .6) both;
+  }
+}
+
+@keyframes investir {
+  40% {
+    transform: translate(16%, -12%) scale(1.06);
+  }
+}
+
+@keyframes apanhou {
+  20%, 60% {
+    transform: translateX(-8px);
+    filter: drop-shadow(4px 4px 0 var(--tinta)) brightness(1.3) sepia(1) hue-rotate(-50deg) saturate(5);
+  }
+  40%, 80% {
+    transform: translateX(8px);
+  }
+}
+
+/* A arena treme; o texto do painel fica parado, pra dar pra ler. */
+@keyframes tremer {
+  20% { translate: -7px 2px; }
+  40% { translate: 6px -3px; }
+  60% { translate: -4px 2px; }
+  80% { translate: 3px 0; }
+}
+
+/* A virada do Biscoitinho: treme, a tela apaga (escuro, sem clarão) e ele surge do mal. */
+#jogo .biscoitinho__img.transformando {
+  filter: drop-shadow(0 0 16px #ff3b6b) drop-shadow(5px 5px 0 var(--tinta));
+}
+
+.virada {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(circle at 75% 40%, #7a1036 0, var(--tinta) 70%);
+  pointer-events: none;
+}
+
+@keyframes chacoalhar {
+  25% { transform: translate(-3px, 1px) rotate(-2deg); }
+  75% { transform: translate(3px, -1px) rotate(2deg); }
+}
+
+@keyframes surgiu {
+  0% { transform: scale(.6) rotate(-10deg); }
+  60% { transform: scale(1.15) rotate(4deg); }
+}
+
+@keyframes virada {
+  40%, 55% { opacity: .95; }
+  100% { opacity: 0; }
+}
+
+@keyframes carregar {
+  40% {
+    transform: translateX(14px) scale(1.08) rotate(5deg);
+    filter: drop-shadow(0 0 30px #ff3b6b) drop-shadow(5px 5px 0 var(--tinta));
+  }
+  75% {
+    transform: translateX(-20px) scale(.96) rotate(-7deg);
+  }
+}
+
+@keyframes piscar {
+  0%, 30%, 60%, 100% { opacity: 1; transform: translateX(0); }
+  15%, 45%, 80% { opacity: .3; transform: translateX(-4px); }
+}
+
+@keyframes desmanchar {
+  0% { opacity: 1; }
+  25% { opacity: 1; transform: scale(1.05, .93) rotate(-2deg); }
+  100% { opacity: 0; transform: translateY(12%) scale(1.3, .05); filter: blur(3px); }
+}
+
+@keyframes pairar {
+  to { translate: 0 -8px; }
+}
+
+@keyframes subir {
+  0% { translate: 0 10px; scale: .6; opacity: 0; }
+  15% { scale: 1.2; opacity: 1; }
+  30% { scale: 1; }
+  100% { translate: 0 -60px; opacity: 0; }
+}
+
+@keyframes anunciar {
+  0% { scale: .3; opacity: 0; }
+  15% { scale: 1.1; opacity: 1; }
+  25% { scale: 1; }
+  80% { opacity: 1; }
+  100% { scale: 1.05; opacity: 0; }
+}
+
+@keyframes anunciar-fica {
+  from { scale: 2.4; opacity: 0; }
+}
+
+@keyframes farelo-cai {
+  from { translate: 0 var(--de); opacity: 0; }
+  20% { opacity: 1; }
+}
+
+.dossie__truque {
+  justify-self: start;
+  padding: 0 6px;
+  background: var(--tinta);
+  color: var(--branco);
+  font: 600 12px var(--fonte-titulo);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.truques {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.truques li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 3px solid var(--tinta);
+  background: #ffe3f8;
+}
+
+.truques span {
+  font-size: .9em;
 }

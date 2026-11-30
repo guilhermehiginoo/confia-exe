@@ -153,7 +153,7 @@
     jogo.innerHTML = C.Tela({
       cena: 9, total: C.Motor.CENAS,
       conteudo: C.Card({ icone: vendoGamer ? "🎮" : "🏠", titulo: vendoGamer ? "Perfil de Gamer_Pro_17" : "Início", conteudo: vendoGamer
-        ? `<div class="feed">${perfilDoGamer()}</div>` + C.Etiqueta("← Voltar", { acao: "fechar-gamer" })
+        ? C.Etiqueta("← Voltar", { acao: "fechar-gamer" }) + `<div class="feed">${perfilDoGamer()}</div>` // Voltar em cima: o perfil rola
         : `<div class="feed">${pedido()}<p class="notificacao">👤 <b>${LUCAS.usuario}</b> começou a seguir você</p>${post()}</div>` }),
       lateral: C.Biscoitinho(...(vendoGamer ? FALA_PERFIL : FALA_PEDIDO)) +
         C.Escolhas("", C.Botao("Aceitar", { primario: true, centro: true, acao: "aceitar-amizade" }) +

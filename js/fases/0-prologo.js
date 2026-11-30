@@ -25,6 +25,12 @@
       licenca: "Licença de Conteúdo do Pixabay: uso gratuito, com crédito ao autor.",
       licencaUrl: "https://pixabay.com/service/license-summary/",
     },
+    {
+      icone: "⚔️", nome: "OpenGameArt", url: "https://opengameart.org/content/hard-boss-battle-1",
+      uso: "Música da batalha final: \"Hard Boss Battle 1\", de MintoDog. Sons de golpe: soco de qubodup e pancadas de Independent.nu.",
+      licenca: "Tudo em CC0: domínio público, livre pra qualquer uso.",
+      licencaUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
   ];
 
   const telaInicio = () => {
@@ -42,7 +48,7 @@
         C.Titulo("Quem fez o Confia?") +
         C.Lista(AUTORES) +
         C.Texto("Trabalho da disciplina IMD0530 - Software Livre, Educação e Cultura, ministrada pelo professor Dennys Leite Maia.") +
-        C.Texto("A música e a voz da narração vêm de fora: veja em Recursos livres.") +
+        C.Texto("As músicas (a de fundo e a da batalha final) e a voz da narração vêm de fora: veja em Recursos livres.") +
         `<div class="creditos">${C.Creditos([], LICENCA)}</div>` }),
       lateral: C.Biscoitinho("timido", "Eu também ajudei, tá? Um pouquinho.") +
         C.Escolhas("", C.Botao("Voltar", { primario: true, centro: true, acao: "ir-inicio" })),
