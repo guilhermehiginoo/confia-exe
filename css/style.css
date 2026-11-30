@@ -1519,6 +1519,33 @@ img {
     aspect-ratio: 2 / 1;
   }
 
+  /* Cadastro: usuário e senha lado a lado, pro medidor e a ajuda caberem sem rolar. */
+  .card__corpo:has(#usuario) {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .card__corpo:has(#usuario) > * {
+    grid-column: 1 / -1;
+  }
+
+  .card__corpo:has(#usuario) > [for="usuario"] {
+    grid-area: 2 / 1;
+  }
+
+  .card__corpo:has(#usuario) > .sugestoes {
+    grid-area: 3 / 1;
+  }
+
+  .card__corpo:has(#usuario) > [for="senha"] {
+    grid-area: 2 / 2;
+  }
+
+  .card__corpo:has(#usuario) > #forca {
+    grid-area: 3 / 2;
+  }
+
   /* "✔ escolhida" vira selo no canto: escolher a foto não aumenta o card. */
   .post-fotos .foto:has(:checked)::after {
     position: absolute;
