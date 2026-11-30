@@ -11,8 +11,15 @@
 <body>
   <div id="jogo"></div>
   <div class="avisos" id="avisos" aria-live="polite"></div>
-  <button type="button" class="som" id="som" aria-pressed="true" aria-label="Efeitos sonoros">🔊</button>
-  <button type="button" class="som musica" id="musica" aria-pressed="true" aria-label="Música">🎵</button>
+  <button type="button" class="som" id="config" aria-haspopup="dialog" aria-label="Configurações de som" title="Configurações">⚙️</button>
+  <dialog class="config" id="config-dialogo" aria-labelledby="config-titulo">
+    <form method="dialog" class="config__caixa">
+      <h2 class="config__titulo" id="config-titulo">⚙️ Configurações</h2>
+      <div class="config__volumes" id="config-volumes"></div>
+      <p class="config__dica">No 0%, o som fica desligado.</p>
+      <button class="botao botao--primario botao--centro">Pronto</button>
+    </form>
+  </dialog>
   <button type="button" class="som narrador" id="narrador" aria-pressed="false" aria-label="Narração: ler a tela em voz alta">🗣️</button>
   <script src="js/components.js"></script>
   <script src="js/sons.js"></script>

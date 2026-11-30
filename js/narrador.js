@@ -41,6 +41,7 @@
   // Cada item da fila: { texto, hover }. hover é o número do botão sob o mouse que pediu a fala
   // (0 = leitura da tela). Só o botão mais recente conta: os anteriores saem da fila.
   const audio = new Audio();
+  C.Som.conectarNarracao?.(audio);
   let fila = [];
   let falando = false;
   let atual = null;
@@ -103,6 +104,7 @@
     } else if (window.speechSynthesis) {
       const fala = new SpeechSynthesisUtterance(pronunciar(texto));
       fala.lang = "pt-BR";
+      fala.volume = C.Som.volume("narracao") / 100; // shortcut: o iPhone ignora o volume da voz do navegador; vale só nos textos sem áudio gravado
       fala.onend = seguir;
       fala.onerror = (e) => {
         if (e.error !== "not-allowed") return seguir();
@@ -114,7 +116,7 @@
   };
 
   const falar = (textos, { interromper = true, hover = 0 } = {}) => {
-    if (!ligado) return;
+    if (!ligado || !C.Som.volume("narracao")) return; // no 0%, nem abaixa a música à toa
     // Sem a lista de áudios ainda, tudo cairia na voz do navegador: espera ela chegar.
     if (!carregado) return void carregando.then(() => falar(textos, { interromper, hover }));
     const itens = textos.map(normalizar).filter(Boolean).map((texto) => ({ texto, hover }));
