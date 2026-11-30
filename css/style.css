@@ -2387,9 +2387,17 @@ img {
   padding: 8px 12px;
 }
 
-/* Fechado no K.O., sem mexer no tamanho do painel. */
+/* Fechado no K.O.: a arena cresce e o golpe final aparece num palco maior. */
 .banner-cookies--fechado {
-  visibility: hidden;
+  display: none;
+}
+
+/* A defesa escolhida, escrita no resultado (no celular as defesas somem). */
+.veredito__escolha {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .9em;
+  font-style: italic;
 }
 
 /* Banner no painel: chaves mais baixas pra caber tudo sem rolar. */
@@ -2415,7 +2423,151 @@ img {
   font-size: 13px;
 }
 
+/* Celular: a página não rola. A caixa de baixo mostra uma coisa de cada vez, como em jogo
+   de turno: a pergunta com as defesas, ou o resultado com o botão no lugar delas. */
+@container (max-width: 899px) {
+  .arena {
+    min-height: 150px;
+  }
+
+  /* Tela estreita: o tamanho tem teto pela largura, senão na arena alta do K.O. o jogador
+     vira um gigante e cobre o Biscoitão bem na hora em que ele vira farelo.
+     O Biscoitão fica apoiado no pedestal dele, que está a 66% da altura. */
+  #jogo .arena .arena__chefe {
+    top: auto;
+    bottom: 34%;
+    height: min(60%, 40vw);
+  }
+
+  .arena__jogador {
+    height: min(70%, 46vw);
+  }
+
+  .painel {
+    gap: 8px;
+    padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .painel > .fala {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  /* O resultado ocupa o lugar das defesas (mesma célula), então a arena não muda de tamanho. */
+  .painel:not(:has(.banner-cookies)) {
+    grid-template-areas: "fala" "comando";
+  }
+
+  .painel:not(:has(.banner-cookies)) > .painel__resultado {
+    grid-area: comando;
+    align-content: space-between; /* resultado em cima, botão embaixo, na área do polegar */
+  }
+
+  .painel:not(:has(.banner-cookies)):has(.painel__resultado:not(:empty)) > .painel__comando {
+    visibility: hidden;
+  }
+
+  /* No banner, o aviso do resultado fica em cima e toma o lugar da fala pra caber tudo. */
+  .painel:has(.banner-cookies) {
+    grid-template-areas: "fala" "resultado" "comando";
+  }
+
+  .painel:has(.banner-cookies):has(.painel__resultado:not(:empty)) > .fala {
+    display: none;
+  }
+
+  .painel__comando {
+    gap: 6px;
+  }
+
+  .painel .ataque__nome {
+    font-size: 17px;
+  }
+
+  .painel .ataque__turbo {
+    padding: 2px 6px;
+    font-size: 13px;
+  }
+
+  .painel .defesas {
+    gap: 6px;
+  }
+
+  .painel .defesas legend {
+    margin-bottom: 6px;
+    font-size: 16px;
+  }
+
+  .painel .defesa {
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 15px;
+  }
+
+  .painel .veredito {
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+
+  .painel .banner-cookies__titulo {
+    font-size: 18px;
+  }
+
+  /* Personalizar: chaves compactas, e a arena vira uma faixa até o K.O. devolver o palco. */
+  .batalha:has(.interruptor) .arena {
+    min-height: 60px;
+  }
+
+  .painel .banner-cookies .interruptor {
+    padding: 4px 8px;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .painel .banner-cookies .interruptor__input {
+    width: 44px;
+    height: 24px;
+    background-size: 14px 14px;
+  }
+
+  .painel .banner-cookies .interruptor__detalhe {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .painel .banner-cookies .interruptor__estado {
+    font-size: 12px;
+  }
+
+  .painel:has(.painel__resultado:not(:empty)) .banner-cookies__titulo {
+    display: none;
+  }
+
+  /* Tela bem baixa (iPhone SE com as barras do navegador): a fala sai do painel.
+     O nome do golpe e o K.O. continuam aparecendo grandes na arena. */
+  @media (max-height: 600px) {
+    .painel > .fala,
+    .painel .banner-cookies:has(.interruptor) .banner-cookies__titulo {
+      display: none;
+    }
+
+    .arena {
+      min-height: 120px;
+    }
+
+    /* Com o aviso de "Quase!" a explicação de cada chave já foi lida: sai pra caber. */
+    .painel:has(.painel__resultado:not(:empty)) .interruptor__detalhe {
+      display: none;
+    }
+  }
+}
+
 @container (min-width: 900px) {
+  /* No computador as defesas continuam à vista, marcadas: a escolha não precisa ser repetida. */
+  .veredito__escolha {
+    display: none;
+  }
+
   .painel {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     grid-template-rows: auto 1fr;

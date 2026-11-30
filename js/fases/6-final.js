@@ -489,6 +489,9 @@
     atacar({ icone: a.icone, nome: a.nome, turbo: Boolean(m) });
   };
 
+  // No celular as defesas somem quando sai o resultado: a escolha aparece escrita nele.
+  const escolha = (opcao) => `<span class="veredito__escolha">Sua defesa: ${esc(opcao.texto)}</span>`;
+
   const mostrarResultado = (html) => { jogo.querySelector(".painel__resultado").innerHTML = html; };
 
   const mostrarSeguir = (texto, acao) => {
@@ -512,7 +515,7 @@
         dano(chefe(), "-1");
         atualizarPlacar();
         trocarBiscoitinho("golpe", batalha.vida > 0 ? "AI! Isso doeu! Mas eu tenho outros truques…" : "N-não… minha vida acabou?! Ainda tenho um último truque!");
-        mostrarResultado(`<p class="veredito veredito--certo"><b>✅ Defendeu! O golpe voltou pra ele.</b> ${esc(opcao.porque)}</p>`);
+        mostrarResultado(`<p class="veredito veredito--certo">${escolha(opcao)}<b>✅ Defendeu! O golpe voltou pra ele.</b> ${esc(opcao.porque)}</p>`);
         batalha.vida > 0 ? mostrarSeguir("Próximo turno →", "proximo-turno") : mostrarSeguir("⚔️ Golpe final →", "golpe-final");
       });
     }
@@ -521,7 +524,7 @@
     botao.classList.add("defesa--errada");
     travarTudo();
     acertarJogador(perdeu);
-    mostrarResultado(`<p class="veredito"><b>💥 Menos ${perdeu} ${perdeu > 1 ? "corações" : "coração"}.</b> ${esc(opcao.porque)}</p>`);
+    mostrarResultado(`<p class="veredito">${escolha(opcao)}<b>💥 Menos ${perdeu} ${perdeu > 1 ? "corações" : "coração"}.</b> ${esc(opcao.porque)}</p>`);
     if (batalha.coracoes === 0) {
       batalha.fim = true;
       trocarBiscoitinho("mal", "Acabaram seus corações! Suas migalhas são MINHAS!");
@@ -625,6 +628,7 @@
 
   const nocaute = () => {
     travarTudo();
+    arenaEl().scrollIntoView({ block: "nearest" }); // o K.O. tem que estar na tela
     jogo.querySelector(".banner-cookies")?.classList.add("banner-cookies--fechado");
     mostrarResultado(`<p class="veredito veredito--certo"><b>✅ Rastreamento desligado!</b> O último truque dele não funcionou.</p>`);
     lancar("🍪");
