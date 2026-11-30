@@ -1855,13 +1855,9 @@ img {
 
 /* ---- Narrador (acessibilidade) ---- */
 
-/* Três botões no canto: efeitos, música e narração (da direita pra esquerda). */
-.musica {
-  right: 64px;
-}
-
+/* Dois botões no canto: configurações e narração (da direita pra esquerda). */
 .narrador {
-  right: 116px;
+  right: 64px;
 }
 
 /* Narração ligada ganha fundo lilás (e aria-pressed pro leitor de tela). */
@@ -1869,16 +1865,97 @@ img {
   background: var(--lilas);
 }
 
-/* Música desligada: o ícone fica apagado e riscado. */
-.musica[aria-pressed="false"] {
-  color: transparent;
-  text-shadow: 0 0 0 rgb(29 15 51 / 35%);
-  background: linear-gradient(to top right, transparent calc(50% - 2px), var(--tinta) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)) var(--branco);
+/* Espaço no topo pros dois botões. */
+.topo {
+  padding-right: 120px;
 }
 
-/* Espaço no topo pros três botões. */
-.topo {
-  padding-right: 172px;
+/* ---- Configurações (volume) ---- */
+
+.config {
+  width: min(340px, calc(100% - 32px));
+  padding: 0;
+  border: var(--borda);
+  background: var(--branco);
+  color: var(--tinta);
+  box-shadow: var(--sombra-g);
+}
+
+.config::backdrop {
+  background: rgb(29 15 51 / 55%);
+}
+
+.config__caixa {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+}
+
+.config__titulo {
+  margin: 0 0 6px;
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+}
+
+/* As linhas de volume entram direto na grade da caixa. */
+.config__volumes {
+  display: contents;
+}
+
+.config__volume {
+  font-weight: 700;
+}
+
+.config__linha {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px 4.5ch;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.config__linha input {
+  width: 100%;
+  height: 44px; /* área de toque */
+  margin: 0;
+  accent-color: var(--roxo);
+  cursor: pointer;
+}
+
+.config__linha input:focus-visible {
+  outline: 4px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+.config__seta {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid var(--tinta);
+  background: var(--lilas);
+  color: var(--tinta);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.config__seta:active {
+  background: var(--roxo-2);
+}
+
+.config__seta:focus-visible {
+  outline: 4px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+.config__linha output {
+  font-family: var(--fonte-codigo);
+  text-align: right;
+}
+
+.config__dica {
+  margin: 0 0 6px;
+  color: var(--apagado);
+  font-size: 14px;
 }
 
 /* ---- Recursos livres ---- */
