@@ -115,8 +115,8 @@
   const conteudoDoResultado = () => {
     if (partida.enviouCodigo) {
       return C.Titulo("O golpista entrou na sua conta") +
-        C.Texto("Com o código, ele trocou sua senha. Agora está mandando a mesma mensagem pros seus amigos:") +
-        `<div class="enviadas">${AMIGOS.map((a) => `<p class="notificacao">📤 Para <b>${a}</b>: ${C.esc(GOLPE)}</p>`).join("")}</div>`;
+        C.Texto("Com o código, ele trocou sua senha. Agora manda o mesmo pedido de código pros seus amigos:") +
+        `<div class="enviadas">${AMIGOS.map((a) => `<p class="notificacao">📤 Enviado para <b>${a}</b></p>`).join("")}</div>`;
     }
     return (partida.enviouPix
       ? C.Titulo("R$ 50 foram pro golpista") + C.Texto("O Lucas de verdade não pediu nada: a conta dele tinha sido roubada.")
@@ -135,16 +135,14 @@
     return ["triste", "Não ajudou o Lucas… que amigo, hein."];
   };
 
-  // A revelação entra aqui: trocar o botão "Jogar de novo" por um com a ação da próxima parte.
   const telaResultado = () => {
     const perdeu = partida.enviouCodigo || partida.enviouPix;
     jogo.innerHTML = C.Tela({
       cena: 15, total: CENAS,
       conteudo: C.Card({ icone: perdeu ? "🔓" : "🛡️", titulo: perdeu ? "Caiu no golpe" : "Golpe evitado", variante: perdeu ? "erro" : "acerto", conteudo:
-        `<div class="feed">${conteudoDoResultado()}${C.Dica("nenhum amigo de verdade precisa do seu código. Pedido estranho? Confirme por outro canal, como uma ligação.")}</div>` +
-        C.Texto("Próxima parte: a revelação. Ainda está em construção.") }),
+        `<div class="feed">${conteudoDoResultado()}${C.Dica("nenhum amigo de verdade precisa do seu código. Pedido estranho? Confirme por outro canal, como uma ligação.")}</div>` }),
       lateral: C.Biscoitinho(...falaDoResultado()) +
-        C.Escolhas("", C.Botao("Jogar de novo", { primario: true, centro: true, acao: "reiniciar" })),
+        C.Escolhas("", C.Botao("Continuar →", { primario: true, centro: true, acao: "ir-revelacao" })),
     });
   };
 
