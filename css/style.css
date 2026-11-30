@@ -2387,6 +2387,23 @@ img {
   padding: 8px 12px;
 }
 
+/* Regras da luta, antes do primeiro ataque. */
+.regras {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.regras li {
+  padding: 6px 10px;
+  border: 3px solid var(--tinta);
+  background: var(--branco);
+  color: var(--tinta);
+  font-size: 15px;
+}
+
 /* Fechado no K.O.: a arena cresce e o golpe final aparece num palco maior. */
 .banner-cookies--fechado {
   display: none;

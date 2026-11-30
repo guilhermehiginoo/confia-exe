@@ -305,15 +305,32 @@
 
   const batalha = { vida: 0, vidaMax: 0, coracoes: 0, coracoesMax: 0, fila: [], turno: 0, opcoes: [], fim: false };
 
-  const iniciarBatalha = () => {
+  // regras: na primeira luta, a arena abre com a explicação do dano antes do primeiro ataque.
+  const iniciarBatalha = ({ regras = false } = {}) => {
     batalha.vidaMax = batalha.vida = vidaDoChefe(partida.migalhas.length);
     batalha.coracoesMax = batalha.coracoes = CORACOES_BASE + partida.coracoes;
     // Primeiro os ataques turbinados: ele bate onde você deu brecha.
     const turbinados = ATAQUES.filter(migalhaDoAtaque);
     batalha.fila = [...embaralhar(turbinados), ...embaralhar(ATAQUES.filter((a) => !migalhaDoAtaque(a)))].slice(0, batalha.vidaMax);
     batalha.turno = 0;
+    if (regras) return telaRegras();
     telaTurno();
   };
+
+  // Com a arena à vista: a explicação aponta pra barra de vida dele e pros seus corações.
+  const telaRegras = () => telaBatalha({
+    cena: 18,
+    fala: "Vamos ver quanto você aguenta!",
+    comando:
+      `<p class="ataque__nome">⚔️ Como funciona a luta</p>` +
+      `<ul class="regras">
+        <li>🛡️ Ele ataca e você escolhe a defesa.</li>
+        <li>✅ <b>Acertou:</b> o golpe volta e ele perde 1 de vida.</li>
+        <li>❌ <b>Errou:</b> você perde 1 ❤️, ou 2 se o ataque usar uma migalha sua.</li>
+        <li>🏆 Zerou a vida dele, você vence. Acabaram seus ❤️, ele vence.</li>
+      </ul>` +
+      C.Botao("⚔️ Começar a luta", { primario: true, centro: true, acao: "comecar-luta" }),
+  });
 
   // ---- Tempo das animações ----
   // Cada tela nova invalida os passos agendados da anterior (revanche, troca de tela no meio do golpe).
@@ -759,7 +776,8 @@
       "ir-revelacao": telaRevelacao,
       "proxima-revelacao": proximaRevelacao,
       "ir-dossie": telaDossie,
-      "iniciar-batalha": iniciarBatalha,
+      "iniciar-batalha": () => iniciarBatalha({ regras: true }),
+      "comecar-luta": () => telaTurno(),
       defender,
       "proximo-turno": proximoTurno,
       "defender-de-novo": defenderDeNovo,
