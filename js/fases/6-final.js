@@ -420,7 +420,7 @@
     const p = soltar(`projetil${turbo ? " projetil--turbo" : ""}`, icone, ponto(chefe(), 0.35, 0.5));
     void p.offsetWidth;
     p.classList.add("projetil--pronto");
-    mover(p, ponto(jogador(), 1.05, 0.2));
+    mover(p, ponto(jogador(), 1.3, 0.25)); // à frente e à direita, sem cobrir o personagem
     C.Som.lancar();
   };
 
