@@ -1781,6 +1781,11 @@ img {
     max-height: max(200px, calc(100dvh - 380px));
   }
 
+  /* Dossiê: a lista divide o card com a conta de força, então rola mais cedo. */
+  .feed:has(.dossie) {
+    max-height: max(150px, calc(100dvh - 480px));
+  }
+
   .spam-area {
     height: max(280px, calc(100dvh - 400px));
   }

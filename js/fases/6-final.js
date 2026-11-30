@@ -292,8 +292,8 @@
         `<div class="forca">` +
         `<p>🍪 <b>Biscoitão:</b> ${VIDA_BASE} de vida + ${n} ${n === 1 ? "migalha" : "migalhas"} = <b>${vida} de vida</b>${VIDA_BASE + n > VIDA_MAX ? " (o máximo)" : ""}</p>` +
         `<p>❤️ <b>Você:</b> ${CORACOES_BASE} corações + ${partida.coracoes} por fase bem resolvida = <b>${coracoes} corações</b></p>` +
-        `</div>` +
-        C.Dica("ele usa as suas migalhas contra você. Ataque turbinado tira 2 corações.") }),
+        `<p>⚡ Ele usa suas migalhas contra você: ataque turbinado tira <b>2 corações</b>.</p>` +
+        `</div>` }),
       lateral: C.Biscoitinho("mal", falaDoDossie(n)) +
         C.Escolhas("", C.Botao("⚔️ Enfrentar o Biscoitão", { primario: true, centro: true, acao: "iniciar-batalha" })),
     });
