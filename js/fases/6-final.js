@@ -533,8 +533,16 @@
         mostrarSeguir("Continuar →", "fim-derrota");
       });
     }
-    trocarBiscoitinho("mal", "Hahaha! Errou! Lá vai de novo!");
-    depois(700, () => atacar({ icone: a.icone, turbo: perdeu > 1 }));
+    trocarBiscoitinho("mal", "Hahaha! Errou! Prepara que lá vem de novo!");
+    depois(500, () => mostrarSeguir("🛡️ Defender de novo", "defender-de-novo"));
+  };
+
+  // Depois de errar, o jogador lê o porquê no seu tempo e só então ele ataca de novo.
+  const defenderDeNovo = () => {
+    const a = ataqueAtual();
+    mostrarResultado("");
+    trocarBiscoitinho("mal", "Lá vai de novo!");
+    atacar({ icone: a.icone, turbo: Boolean(migalhaDoAtaque(a)) });
   };
 
   const proximoTurno = () => {
@@ -753,6 +761,7 @@
       "iniciar-batalha": iniciarBatalha,
       defender,
       "proximo-turno": proximoTurno,
+      "defender-de-novo": defenderDeNovo,
       "golpe-final": telaBanner,
       "aceitar-cookies": aceitarCookies,
       "personalizar-cookies": personalizarCookies,
