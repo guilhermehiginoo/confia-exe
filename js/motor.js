@@ -133,8 +133,34 @@
   // Clicar fora da caixa também fecha.
   config?.addEventListener("click", (e) => { if (e.target === config) config.close(); });
 
+  // ---- Tempo das animações ----
+  // cancelarPassos() invalida os passos agendados com depois() (revanche, troca de tela no meio do golpe).
+  let vez = 0;
+  const cancelarPassos = () => { vez += 1; };
+  const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Com movimento reduzido não há animação, só pausas curtas pra dar tempo de ler.
+  const depois = (ms, passo) => {
+    const minha = vez;
+    setTimeout(() => minha === vez && passo(), calmo() ? ms / 3 : ms);
+  };
+
+  // Reinicia a animação mesmo quando ela acontece duas vezes seguidas, e tira a classe no fim
+  // pra animação parada (o Biscoitão respirando) voltar.
+  const animar = (el, classe) => {
+    if (!el) return;
+    el.classList.remove(classe);
+    void el.offsetWidth;
+    el.classList.add(classe);
+    const fim = (e) => {
+      if (e.target !== el) return;
+      el.classList.remove(classe);
+      el.removeEventListener("animationend", fim);
+    };
+    el.addEventListener("animationend", fim);
+  };
+
   // Total de cenas do jogo inteiro, pra barra de progresso do topo. A última é a revisão (fase 6).
   const CENAS = 21;
 
-  C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha, guardarMigalhas, CENAS };
+  C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha, guardarMigalhas, depois, animar, cancelarPassos, CENAS };
 })();

@@ -221,7 +221,7 @@ O FaceCookie começa a falhar: o feed se enche de farelos e o Biscoitinho aparec
 
 ## A batalha final
 
-Por turnos (código em `js/fases/6-final.js`), em tela cheia como jogo de turno: a arena ocupa a tela, com o Biscoitão em cima à direita e o jogador de costas embaixo à esquerda (`assets/jogador/costas.svg`, imagem provisória com selo TESTE até chegar a arte final), cada um com sua barra. Embaixo fica o painel de comando: a fala do Biscoitão e o resultado de um lado, a pergunta e as defesas do outro. A arena encolhe pra o painel inteiro caber: no computador nenhum botão fica abaixo da dobra.
+Por turnos (código em `js/fases/6-batalha.js`), em tela cheia como jogo de turno: a arena ocupa a tela, com o Biscoitão em cima à direita e o jogador de costas embaixo à esquerda (`assets/jogador/costas.svg`, imagem provisória com selo TESTE até chegar a arte final), cada um com sua barra. Embaixo fica o painel de comando: a fala do Biscoitão e o resultado de um lado, a pergunta e as defesas do outro. A arena encolhe pra o painel inteiro caber: no computador nenhum botão fica abaixo da dobra.
 
 Antes do primeiro ataque, a arena abre com "Como funciona a luta": quatro linhas sobre o dano dos dois lados (acertou, ele perde 1 de vida; errou, você perde 1 coração, ou 2 no ataque turbinado) e o botão "Começar a luta". Na revanche essa explicação não volta.
 
