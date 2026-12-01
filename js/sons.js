@@ -38,8 +38,8 @@
   // depois do primeiro toque ou tecla, que é quando o navegador libera o áudio.
   const VOLUME_MUSICA = 0.4;
   const FAIXAS = {
-    fundo: "assets/audio/playful-andriih.mp3",
-    chefe: "assets/audio/hard-boss-battle-mintodog.mp3", // batalha final
+    fundo: "assets/audio/musicas/playful-andriih.mp3",
+    chefe: "assets/audio/musicas/hard-boss-battle-mintodog.mp3", // batalha final
   };
   const musica = { faixa: "fundo", buffers: {}, baixando: {}, fonte: null, ganho: null, liberada: false };
 
