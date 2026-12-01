@@ -48,12 +48,12 @@ Tudo no jogo (falas, botões, posts, lições) é escrito pra esse público:
 - Simpático, engraçado, sempre com pressa.
 - Dá **uma dica verdadeira** no começo (instalar atualizações) para ganhar a confiança do jogador antes dos conselhos ruins.
 - Reage às escolhas: comemora quando o jogador cai, fica emburrado quando o jogador se protege.
-- Tem 10 expressões prontas em `assets/biscoitinho/web/`: animado, bravo, confiante, confuso, nervoso, rindo, sono, surpreso, tímido e triste.
+- Tem 10 expressões prontas em `assets/biscoitinho/`: animado, bravo, confiante, confuso, nervoso, rindo, sono, surpreso, tímido e triste.
 - Na revelação vira o **Biscoitinho do Mal** (`mal.png`), o chefe da batalha final.
 
 ## Identidade visual
 
-- **Estilo:** Brutal laranja e roxo. Referência em `componentes.html` e `estilos/linear.html`.
+- **Estilo:** Brutal laranja e roxo. Referência em `componentes.html` e `docs/prototipo-linear.html`.
 - **Celular:** uma coluna, com o Biscoitinho e as escolhas embaixo, onde o polegar alcança.
 - **Computador:** conteúdo à esquerda e coluna lilás do Biscoitinho à direita.
 - **FaceCookie não imita o Facebook.** Nada de azul nem do logo deles; a marca é laranja e roxo.

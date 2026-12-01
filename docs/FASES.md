@@ -221,7 +221,7 @@ O FaceCookie começa a falhar: o feed se enche de farelos e o Biscoitinho aparec
 
 ## A batalha final
 
-Por turnos (código em `js/fases/6-final.js`), em tela cheia como jogo de turno: a arena ocupa a tela, com o Biscoitão em cima à direita e o jogador de costas embaixo à esquerda (`assets/jogador/costas.svg`, imagem provisória com selo TESTE até chegar a arte final), cada um com sua barra. Embaixo fica o painel de comando: a fala do Biscoitão e o resultado de um lado, a pergunta e as defesas do outro. A arena encolhe pra o painel inteiro caber: no computador nenhum botão fica abaixo da dobra.
+Por turnos (código em `js/fases/6-batalha.js`), em tela cheia como jogo de turno: a arena ocupa a tela, com o Biscoitão em cima à direita e o jogador de costas embaixo à esquerda (`assets/jogador/costas.svg`, imagem provisória com selo TESTE até chegar a arte final), cada um com sua barra. Embaixo fica o painel de comando: a fala do Biscoitão e o resultado de um lado, a pergunta e as defesas do outro. A arena encolhe pra o painel inteiro caber: no computador nenhum botão fica abaixo da dobra.
 
 Antes do primeiro ataque, a arena abre com "Como funciona a luta": quatro linhas sobre o dano dos dois lados (acertou, ele perde 1 de vida; errou, você perde 1 coração, ou 2 no ataque turbinado) e o botão "Começar a luta". Na revanche essa explicação não volta.
 
@@ -238,7 +238,7 @@ Sons de golpe (soco, pancada e nocaute) são arquivos CC0 do OpenGameArt, em `as
 - **Ataque turbinado:** quando o ataque usa uma migalha do jogador (ex.: senha fraca → Senha Relâmpago), ele vem primeiro, avisa qual migalha usou e tira **2 corações**.
 - São 10 ataques, um por tema das fases: os 5 abaixo e mais Invasão de Outro Aparelho (duas etapas), Juntador de Pistas (perfil), Foto Fofoqueira (post), Amigo Fantasma (desconhecido) e Pix da Pressa.
 
-O Biscoitinho do Mal usa `assets/biscoitinho/web/mal.png` (original em `mal.jpeg`, fundo tirado com `tools/remover-fundo.swift`). A cada acerto na batalha ele aparece levando o golpe (`golpe.png`), e no Final Farelo, rachado e tonto (`derrotado.png`). O fundo dessas duas foi tirado só onde o branco encosta na borda, pra manter estrelinhas, farelos e o brilho.
+O Biscoitinho do Mal usa `assets/biscoitinho/mal.png` (original em `arte/biscoitinho/mal.jpeg`, fundo tirado com `tools/imagens/remover-fundo.swift`). A cada acerto na batalha ele aparece levando o golpe (`golpe.png`), e no Final Farelo, rachado e tonto (`derrotado.png`). O fundo dessas duas foi tirado só onde o branco encosta na borda, pra manter estrelinhas, farelos e o brilho.
 
 | Ataque | Defesa certa |
 |---|---|

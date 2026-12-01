@@ -1,0 +1,63 @@
+/* Fase 5: o pedido do Lucas. */
+
+/* ---- O pedido do Lucas (fase 5) ---- */
+
+.divisor {
+  justify-self: center;
+  margin: 2px 0;
+  padding: 0 10px;
+  background: var(--lilas);
+  font: 700 12px var(--fonte-titulo);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* SMS de celular, fora do chat: o código chega por outro caminho. */
+.sms {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 3px solid var(--tinta);
+  border-radius: 14px;
+  background: #e8f5ff;
+  font-size: 15px;
+}
+
+.sms b {
+  font: 700 13px var(--fonte-titulo);
+}
+
+.sms strong {
+  font-family: var(--fonte-codigo);
+  letter-spacing: .05em;
+}
+
+.chamada {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 3px solid var(--tinta);
+  background: var(--verde);
+}
+
+.chamada p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.alerta-conta {
+  margin: 0;
+  padding: 10px 12px;
+  border: 3px solid var(--tinta);
+  background: #ffe3f8;
+  font-weight: 600;
+}
+
+.alerta-conta--ok {
+  background: #d8f8e4;
+}
+
+.enviadas {
+  display: grid;
+  gap: 8px;
+}

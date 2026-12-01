@@ -2,8 +2,8 @@
 
 | Arquivo | Obra | Autor | Fonte | Licença |
 |---|---|---|---|---|
-| `playful-andriih.mp3` | "Playful" (Playful Music) | andriih | [Pixabay](https://pixabay.com/) | [Licença de Conteúdo do Pixabay](https://pixabay.com/service/license-summary/) |
-| `hard-boss-battle-mintodog.mp3` | "Hard Boss Battle 1" (música da batalha final, convertida pra 128 kbps) | MintoDog | [OpenGameArt](https://opengameart.org/content/hard-boss-battle-1) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) (domínio público) |
+| `musicas/playful-andriih.mp3` | "Playful" (Playful Music) | andriih | [Pixabay](https://pixabay.com/) | [Licença de Conteúdo do Pixabay](https://pixabay.com/service/license-summary/) |
+| `musicas/hard-boss-battle-mintodog.mp3` | "Hard Boss Battle 1" (música da batalha final, convertida pra 128 kbps) | MintoDog | [OpenGameArt](https://opengameart.org/content/hard-boss-battle-1) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) (domínio público) |
 | `efeitos/soco.mp3` | Soco ("qubodupPunch01", cortado e normalizado) | Iwan "qubodup" Gabovitch | [OpenGameArt](https://opengameart.org/content/punch) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) (domínio público) |
 | `efeitos/pancada.mp3`, `efeitos/nocaute.mp3` | "hit34" e "hit21", do pacote "37 hits/punches" (cortados e normalizados) | Independent.nu | [OpenGameArt](https://opengameart.org/content/37-hitspunches) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) (domínio público) |
 | `narracao/*.mp3` | Narração dos textos do jogo | Gerada por nós com o [Piper](https://github.com/OHF-Voice/piper1-gpl) (Open Home Foundation), voz [pt_BR-faber-medium](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/faber/medium) | `tools/narracao/gerar.py` | CC BY-NC-SA 4.0, como o resto do jogo (veja abaixo) |

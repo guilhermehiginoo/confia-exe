@@ -2,7 +2,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   console.assert(esc('<a href="x">') === "&lt;a href=&quot;x&quot;&gt;", "esc quebrou");
 
-  const PASTA_BISCOITINHO = "assets/biscoitinho/web/";
+  const PASTA_BISCOITINHO = "assets/biscoitinho/";
   // Chefe do final: "mal" é a pose normal, "golpe" quando o jogador acerta, "derrotado" quando o jogador vence.
   const EMOCOES = ["animado", "bravo", "confiante", "confuso", "nervoso", "rindo", "sono", "surpreso", "timido", "triste", "mal", "golpe", "derrotado"];
 

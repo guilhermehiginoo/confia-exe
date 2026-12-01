@@ -636,12 +636,12 @@
   </div>
   <script>
     const bar = (n) => `<header class="top"><div class="row">Confia?<span>Cena ${n} de 12</span></div><div class="prog"><i style="width:${n / 12 * 100}%"></i></div></header>`;
-    const side = (img, say, q, btns) => `<aside class="side"><div class="bis"><img src="../assets/biscoitinho/web/${img}.png" alt="Biscoitinho"><div class="say"><b>Biscoitinho:</b> ${say}</div></div><div class="acts">${q ? `<p>${q}</p>` : ''}${btns}</div></aside>`;
+    const side = (img, say, q, btns) => `<aside class="side"><div class="bis"><img src="../assets/biscoitinho/${img}.png" alt="Biscoitinho"><div class="say"><b>Biscoitinho:</b> ${say}</div></div><div class="acts">${q ? `<p>${q}</p>` : ''}${btns}</div></aside>`;
     const S = [
       ["Início", "Primeira tela. Logo grande, Biscoitinho dando oi e dois botões.",
-        `<div class="notch"></div><div class="hero"><div class="logo">Confia<em>?</em></div><img src="../assets/biscoitinho/web/animado.png" alt="Biscoitinho animado"><div class="tag">Nem tudo na internet é o que parece.</div><div class="btns"><div class="btn p c">Jogar</div><div class="btn c">Créditos</div></div></div>`],
+        `<div class="notch"></div><div class="hero"><div class="logo">Confia<em>?</em></div><img src="../assets/biscoitinho/animado.png" alt="Biscoitinho animado"><div class="tag">Nem tudo na internet é o que parece.</div><div class="btns"><div class="btn p c">Jogar</div><div class="btn c">Créditos</div></div></div>`],
       ["Carregando", "Tela de espera com uma dica rápida de segurança.",
-        `<div class="notch"></div><div class="hero"><div class="logo" style="font-size:44px">Confia<em>?</em></div><img src="../assets/biscoitinho/web/sono.png" alt="Biscoitinho com sono"><div class="bar"><i></i></div><div class="tag">Carregando… 72%</div><div class="tip"><b>Dica:</b> banco de verdade nunca pede sua senha por mensagem.</div></div>`],
+        `<div class="notch"></div><div class="hero"><div class="logo" style="font-size:44px">Confia<em>?</em></div><img src="../assets/biscoitinho/sono.png" alt="Biscoitinho com sono"><div class="bar"><i></i></div><div class="tag">Carregando… 72%</div><div class="tip"><b>Dica:</b> banco de verdade nunca pede sua senha por mensagem.</div></div>`],
       ["Cadastro", "Primeira armadilha: o Biscoitinho sugere usar dados pessoais.",
         `<div class="notch"></div>${bar(1)}<div class="body"><div class="main"><div class="chip">? Instruções</div><div class="card"><div class="ch">👤 Criar perfil</div><div class="cb"><div class="field">Apelido<span>ex.: gato_veloz</span></div><div class="field">Senha<span>••••••••</span></div></div></div></div>${side('confiante', 'Coloca seu nome completo e o da sua escola, fica mais bonito!', '', `<div class="btn p c">Criar perfil</div>`)}</div>`],
       ["Cena · chat", "Uma cena do jogo: mensagem de “skin grátis” e duas escolhas.",
