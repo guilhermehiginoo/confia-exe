@@ -1,0 +1,101 @@
+/* Fase 1: cadastro, força da senha e termos de uso. */
+
+/* Parece texto comum de propósito: só quem lê acha a cláusula do prêmio. */
+.clausula {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.clausula:focus-visible,
+.saiba summary:focus-visible,
+.sugestoes .etiqueta:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+.clausula__nota {
+  border-left: 4px solid var(--tinta);
+  background: var(--lilas);
+  padding: 6px 8px;
+}
+
+.termos .clausula__nota {
+  color: var(--tinta);
+}
+
+.lupa {
+  margin: 0;
+  font: 700 16px var(--fonte-titulo);
+}
+
+/* As cláusulas já têm número (§): sem as bolinhas sobra largura pro texto. */
+.termos .lista li::before {
+  content: none;
+}
+
+/* No celular, durante a lupa o Biscoitinho encolhe pra lista de cláusulas ganhar altura. */
+@container (max-width: 899px) {
+  .tela:has(.lupa) .biscoitinho__img {
+    width: 64px;
+  }
+
+  .tela:has(.lupa) .fala {
+    margin-bottom: 8px;
+  }
+
+  .tela:has(.lupa) .termos {
+    max-height: max(160px, calc(100dvh - 420px));
+    padding-bottom: 48px;
+  }
+}
+
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sugestoes .etiqueta {
+  min-height: 48px;
+}
+
+.saiba summary {
+  min-height: 48px;
+  align-content: center;
+  font: 700 16px var(--fonte-titulo);
+  cursor: pointer;
+}
+
+.saiba .lista {
+  margin-top: 8px;
+}
+
+.medidor--fraca .medidor__valor {
+  background: var(--rosa);
+}
+
+.medidor--media .medidor__valor {
+  background: var(--laranja);
+}
+
+/* O "Aceitar" dos termos: grande e chamativo de propósito. */
+.botao--gigante {
+  min-height: 96px;
+  font-size: 32px;
+}
+
+.termos {
+  border: 3px dashed var(--tinta);
+  padding: 12px;
+  font-size: 14px;
+}
+
+.termos p {
+  margin: 8px 0 0;
+  color: var(--apagado);
+}

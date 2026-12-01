@@ -38,14 +38,14 @@
   const ir = (acao) => acoes[acao]();
 
   // Pré-carrega as expressões pra troca ser instantânea, sem o Biscoitinho piscar.
-  C.EMOCOES.forEach((e) => (new Image().src = `assets/biscoitinho/web/${e}.png`));
+  C.EMOCOES.forEach((e) => (new Image().src = `assets/biscoitinho/${e}.png`));
 
   // Troca só a imagem e a fala, no lugar: recriar o elemento faz a imagem sumir por um instante.
   const trocarBiscoitinho = (emocao, fala) => {
     const img = jogo.querySelector(".biscoitinho__img");
     const balao = jogo.querySelector(".fala");
     if (!img || !balao) return;
-    img.src = `assets/biscoitinho/web/${emocao}.png`;
+    img.src = `assets/biscoitinho/${emocao}.png`;
     img.alt = `Biscoitinho, ${emocao}`;
     balao.innerHTML = `<b>Biscoitinho:</b> ${C.esc(fala)}`;
   };
@@ -133,8 +133,34 @@
   // Clicar fora da caixa também fecha.
   config?.addEventListener("click", (e) => { if (e.target === config) config.close(); });
 
+  // ---- Tempo das animações ----
+  // cancelarPassos() invalida os passos agendados com depois() (revanche, troca de tela no meio do golpe).
+  let vez = 0;
+  const cancelarPassos = () => { vez += 1; };
+  const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Com movimento reduzido não há animação, só pausas curtas pra dar tempo de ler.
+  const depois = (ms, passo) => {
+    const minha = vez;
+    setTimeout(() => minha === vez && passo(), calmo() ? ms / 3 : ms);
+  };
+
+  // Reinicia a animação mesmo quando ela acontece duas vezes seguidas, e tira a classe no fim
+  // pra animação parada (o Biscoitão respirando) voltar.
+  const animar = (el, classe) => {
+    if (!el) return;
+    el.classList.remove(classe);
+    void el.offsetWidth;
+    el.classList.add(classe);
+    const fim = (e) => {
+      if (e.target !== el) return;
+      el.classList.remove(classe);
+      el.removeEventListener("animationend", fim);
+    };
+    el.addEventListener("animationend", fim);
+  };
+
   // Total de cenas do jogo inteiro, pra barra de progresso do topo. A última é a revisão (fase 6).
   const CENAS = 21;
 
-  C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha, guardarMigalhas, CENAS };
+  C.Motor = { jogo, partida, registrar, ir, trocarBiscoitinho, notificar, migalha, guardarMigalhas, depois, animar, cancelarPassos, CENAS };
 })();

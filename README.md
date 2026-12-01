@@ -23,52 +23,9 @@ Promover a **Cultura Digital**, alinhada à BNCC (habilidade **EF08CO10**), dese
 
 Trabalho desenvolvido para a disciplina **IMD0530 - Software Livre, Educação e Cultura**, do Instituto Metrópole Digital (IMD/UFRN), ministrada pelo professor **Dennys Leite Maia**.
 
-## Estrutura
+## Como contribuir
 
-```
-index.html            página do jogo, carrega os scripts na ordem
-css/style.css         estilos
-js/components.js      componentes de tela
-js/sons.js            sons gerados no código e músicas (fundo e batalha final)
-js/narrador.js        narração de acessibilidade (botão 🗣️)
-js/motor.js           estado da partida, migalhas, Biscoitinho e cliques
-js/fases/             uma fase por arquivo (0-prologo.js, 1-conta.js, ...)
-js/main.js            ponto de partida
-assets/               imagens
-docs/                 ideia do jogo e roteiro das fases
-tools/narracao/       gera os áudios da narração com o Piper
-componentes.html      vitrine dos componentes
-estilos/linear.html   mockup do fluxo linear
-```
-
-REA em HTML, CSS e JS puro.
-
-## Como criar uma fase
-
-1. Crie `js/fases/N-nome.js` e adicione o `<script>` no `index.html`, antes de `js/main.js`.
-2. Dentro de uma função isolada, monte as telas e registre o que a fase usa:
-
-```js
-(function () {
-  const C = window.Confia;
-  const { jogo, partida, registrar, migalha } = C.Motor;
-
-  const telaPerfil = () => {
-    jogo.innerHTML = C.Tela({ cena: 3, total: 12, conteudo: C.Texto("...") });
-  };
-
-  registrar({
-    acoes: { "ir-perfil": telaPerfil }, // botão com data-acao="ir-perfil"
-    reacoes: {}, // fala do Biscoitinho com o mouse em cima do botão
-    sons: {}, // som de C.Som no lugar do clique
-    entradas: {}, // função chamada ao digitar no campo com esse id
-  });
-})();
-```
-
-- Para passar de fase, chame `C.Motor.ir("ir-perfil")` ou use um botão com essa ação.
-- Os nomes de ações e campos são compartilhados entre as fases: um nome repetido gera erro no console.
-- Guarde em `partida` o que outra fase vai precisar, e use `migalha(id, licao)` nas escolhas arriscadas (ou `guardarMigalhas([{ id, licao }, ...])` para várias com um aviso só).
+REA em HTML, CSS e JS puro, sem build. Como rodar, onde fica cada coisa e como criar uma fase: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Recursos de terceiros
 

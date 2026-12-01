@@ -1,0 +1,374 @@
+/* Fase 2: editor de perfil. */
+
+/* ---- Editor de perfil (fase 2): prévia do perfil e campos com chave de visibilidade ---- */
+
+.perfil-editor {
+  display: grid;
+  gap: 14px;
+}
+
+/* Bloco e não grid: dentro da coluna de altura fixa do computador, um grid espremeria as linhas. */
+.campos-perfil {
+  display: block;
+}
+
+.campos-perfil__legenda {
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: var(--apagado);
+}
+
+.perfil-secao {
+  margin: 14px 0 2px;
+  font: 700 13px var(--fonte-titulo);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--roxo);
+}
+
+.perfil-secao:first-of-type {
+  margin-top: 0;
+}
+
+/* Cada campo parece um campo de formulário de rede social, com a chave de visibilidade ao lado. */
+.interruptor--campo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "rotulo chave" "rotulo estado";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+  min-height: 0;
+  padding: 5px 0;
+  border: 0;
+  font: 700 14px var(--fonte-titulo);
+}
+
+.interruptor--campo .interruptor__rotulo {
+  grid-area: rotulo;
+}
+
+.interruptor--campo .interruptor__input {
+  grid-area: chave;
+  justify-self: center;
+  width: 52px;
+  height: 30px;
+  background-size: 18px 18px;
+}
+
+.interruptor--campo .interruptor__estado {
+  grid-area: estado;
+  justify-self: center;
+  font-size: 12px;
+}
+
+/* Valor oculto fica tracejado e apagado; visível fica cheio, como vai aparecer no perfil. */
+.interruptor--campo .interruptor__detalhe {
+  margin-top: 2px;
+  padding: 6px 10px;
+  border: 3px dashed var(--apagado);
+  font-size: 15px;
+}
+
+.interruptor--campo:has(:checked) .interruptor__detalhe {
+  border: 3px solid var(--tinta);
+  background: var(--lilas);
+  color: var(--tinta);
+}
+
+.medidor--roxo .medidor__valor {
+  background: var(--roxo);
+}
+
+/* Cartão do perfil como os outros veem: capa, foto redonda, nome, bio e informações. */
+.pp {
+  border: 3px solid var(--tinta);
+  background: var(--branco);
+  font-family: var(--fonte-texto);
+  overflow-wrap: anywhere;
+}
+
+.pp__capa {
+  height: 56px;
+  background: repeating-linear-gradient(-45deg, var(--roxo) 0 12px, var(--roxo-2) 12px 24px);
+  border-bottom: 3px solid var(--tinta);
+}
+
+.pp__avatar {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--tinta);
+  background: var(--lilas);
+  font-size: 34px;
+  position: relative;
+}
+
+/* Fundo de cada opção de foto, usado na escolha e na prévia. */
+.foto--vazio {
+  background: #ece7f3;
+  filter: grayscale(1);
+}
+
+.foto--gato {
+  background: var(--lilas);
+}
+
+.foto--selfie {
+  background: var(--laranja);
+}
+
+.foto--paisagem {
+  background: #9fd8ff;
+}
+
+.fotos {
+  margin: 0 0 6px;
+  padding: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fotos legend {
+  padding: 0;
+  margin-bottom: 4px;
+  font: 700 14px var(--fonte-titulo);
+}
+
+.foto {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 8px 4px;
+  border: 3px dashed var(--apagado);
+  font: 600 13px/1.2 var(--fonte-texto);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* O rádio cobre o cartão todo: dá pra tocar em qualquer parte dele. */
+.foto input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.foto__img {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid var(--tinta);
+  font-size: 28px;
+}
+
+.foto:has(:checked) {
+  border: 3px solid var(--tinta);
+  background: var(--lilas);
+  font-weight: 700;
+}
+
+/* A escolha aparece escrita, não só na cor. */
+.foto:has(:checked)::after {
+  content: "✔ escolhida";
+  font-size: 12px;
+}
+
+.foto:has(:focus-visible) {
+  outline: 4px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+.pp__corpo {
+  padding: 6px 12px 12px;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.pp__nome {
+  display: block;
+  font: 700 18px/1.15 var(--fonte-titulo);
+}
+
+.pp__usuario {
+  display: block;
+  color: var(--apagado);
+}
+
+.pp__selo {
+  color: var(--roxo);
+  font-weight: 700;
+}
+
+.pp__bio,
+.pp__vazio,
+.pp__numeros {
+  margin: 0;
+}
+
+.pp__vazio {
+  color: var(--apagado);
+  font-style: italic;
+}
+
+.pp__tags,
+.pp__info {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pp__tags li {
+  padding: 2px 8px;
+  border: 2px solid var(--tinta);
+  background: var(--lilas);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pp__info {
+  display: grid;
+  gap: 4px;
+}
+
+.pp__numeros {
+  padding-top: 8px;
+  border-top: 2px solid var(--tinta);
+  font-size: 13px;
+}
+
+/* No celular, com a lista longa de campos o Biscoitinho encolhe pra sobrar tela. */
+@container (max-width: 899px) {
+  .tela:has(.campos-perfil) .biscoitinho__img {
+    width: 64px;
+  }
+
+  .tela:has(.campos-perfil) .fala {
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  /* A barra de perfil completo fica presa no topo enquanto a lista rola. */
+  #perfil-completo {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: 0 -12px;
+    padding: 8px 12px;
+    background: var(--branco);
+    border-bottom: 3px solid var(--tinta);
+  }
+
+  /* Ao rolar até a prévia, ela para logo abaixo da barra presa no topo. */
+  #perfil-previa {
+    scroll-margin-top: 56px;
+  }
+
+  .tela:has(.interruptor__input) .tela__corpo {
+    scroll-padding-bottom: 220px;
+  }
+}
+
+/* No computador: uma rolagem só. Os campos rolam e a prévia fica parada ao lado, sempre à vista. */
+@container (min-width: 900px) {
+  .perfil-editor {
+    --altura-editor: max(260px, calc(100dvh - 370px));
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    height: var(--altura-editor);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  #perfil-previa {
+    position: sticky;
+    top: 0;
+    max-height: var(--altura-editor);
+    overflow: auto;
+  }
+
+  .campos-perfil {
+    padding-right: 8px;
+  }
+}
+
+.creditos {
+  font-size: 13px;
+}
+
+.creditos p {
+  margin: 0;
+}
+
+.creditos a {
+  color: inherit;
+}
+
+.aviso__fechar {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--tinta);
+  background: var(--branco);
+  color: var(--tinta);
+  font: 700 18px/1 var(--fonte-titulo);
+  cursor: pointer;
+}
+
+.aviso__texto {
+  margin: 0;
+  padding: 12px;
+  font: 500 15px/1.4 var(--fonte-texto);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aviso {
+    animation: entrar .35s cubic-bezier(.16, 1, .3, 1);
+  }
+}
+
+@keyframes entrar {
+  from {
+    transform: translateX(110%);
+  }
+}
+
+.perfil {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.perfil li {
+  display: grid;
+  justify-items: center;
+  padding: 8px 4px;
+  border: 3px solid var(--tinta);
+  background: var(--lilas);
+  font-size: 13px;
+}
+
+.perfil b {
+  font: 700 20px var(--fonte-titulo);
+}
