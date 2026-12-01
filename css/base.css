@@ -1,0 +1,53 @@
+/* Fontes, cores (variáveis), reset e corpo da página. Vale pra todas as telas. */
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600&family=IBM+Plex+Mono:wght@400;600&display=swap");
+
+:root {
+  --tinta: #1d0f33;
+
+  --laranja: #ff9a3c;
+
+  --roxo: #6d28d9;
+
+  --roxo-2: #8b5cf6;
+  --lilas: #c4b5fd;
+
+  --rosa: #d946ef;
+
+  --verde: #22c55e;
+
+  --branco: #fff;
+  --apagado: #6b5a80;
+
+  --fonte-titulo: "Space Grotesk", system-ui, sans-serif;
+  --fonte-texto: Inter, system-ui, sans-serif;
+  --fonte-codigo: "IBM Plex Mono", ui-monospace, monospace;
+
+  --borda: 4px solid var(--tinta);
+  --sombra: 5px 5px 0 var(--tinta);
+  --sombra-g: 8px 8px 0 var(--tinta);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--laranja);
+  color: var(--tinta);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+img {
+  max-width: 100%;
+}

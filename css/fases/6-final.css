@@ -1,0 +1,331 @@
+/* Fase 6: revelação, dossiê, finais e revisão. */
+
+/* ---- Fase final: revelação, dossiê, batalha e finais ---- */
+
+/* Clima de chefe: o FaceCookie escurece quando o Biscoitinho do Mal aparece. */
+#jogo[data-clima="chefe"] .tela,
+#jogo[data-clima="chefe"] .tela__lateral {
+  background: radial-gradient(circle at 75% 40%, #7a1036 0, #3a0d24 45%, var(--tinta) 100%);
+}
+
+#jogo[data-clima="chefe"] .fala,
+#jogo[data-clima="chefe"] .fala::after {
+  background: #ffd6e0;
+}
+
+#jogo[data-clima="chefe"] .biscoitinho__img {
+  filter: drop-shadow(0 0 18px #ff3b6b) drop-shadow(5px 5px 0 var(--tinta));
+}
+
+@container (min-width: 900px) {
+  #jogo[data-clima="chefe"] .biscoitinho__img {
+    width: 290px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #jogo[data-clima="chefe"] .biscoitinho__img {
+    animation: ameacar 1.6s ease-in-out infinite;
+  }
+
+  .farelos {
+    animation: cair 2.4s ease-in infinite;
+  }
+
+  .banner-cookies__aceitar {
+    animation: crescer 10s ease-in forwards;
+  }
+}
+
+@keyframes ameacar {
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes golpe {
+  20% {
+    transform: translateX(-14px) rotate(-8deg);
+    filter: brightness(2.2) drop-shadow(5px 5px 0 var(--tinta));
+  }
+  60% {
+    transform: translateX(10px) rotate(5deg);
+  }
+}
+
+@keyframes cair {
+  from { transform: translateY(-6px); opacity: .4; }
+  to { transform: translateY(8px); opacity: 1; }
+}
+
+/* "Aceitar todos" cresce sozinho, e mais um pouco a cada clique. */
+@keyframes crescer {
+  to { transform: scale(1.12); }
+}
+
+.farelos {
+  margin: 0;
+  text-align: center;
+  letter-spacing: .3em;
+  font-size: 22px;
+}
+
+.dossie {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.dossie li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 3px solid var(--tinta);
+  background: #ffe3f8;
+}
+
+.dossie span {
+  font-size: .9em;
+}
+
+.forca {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: var(--borda);
+  background: var(--tinta);
+  color: var(--branco);
+}
+
+.forca p {
+  margin: 0;
+}
+
+.medidor--chefe .medidor__valor {
+  background: repeating-linear-gradient(-45deg, #ff3b6b 0 10px, var(--rosa) 10px 20px);
+  transition: width .4s;
+}
+
+.ataque__nome {
+  margin: 0;
+  font: 700 24px/1.1 var(--fonte-titulo);
+}
+
+.ataque__turbo {
+  margin: 0;
+  justify-self: start;
+  padding: 4px 8px;
+  border: 3px solid var(--tinta);
+  background: #ffe14d;
+  font-size: 15px;
+}
+
+.defesas {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.defesas legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font: 700 18px var(--fonte-titulo);
+}
+
+.defesa {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: var(--borda);
+  background: var(--branco);
+  box-shadow: 4px 4px 0 var(--tinta);
+  color: var(--tinta);
+  font: 600 16px/1.3 var(--fonte-texto);
+  text-align: left;
+  cursor: pointer;
+}
+
+.defesa:hover:not(:disabled) {
+  background: var(--lilas);
+}
+
+.defesa:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--tinta);
+}
+
+.defesa:focus-visible {
+  outline: 4px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+.defesa:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+/* Certo e errado aparecem escritos, não só na cor. */
+.defesa--certa:disabled {
+  opacity: 1;
+  background: var(--verde);
+}
+
+.defesa--certa::before {
+  content: "✅ ";
+}
+
+.defesa--errada {
+  text-decoration: line-through;
+  background: #ffe3f8;
+}
+
+.defesa--errada::before {
+  content: "❌ ";
+}
+
+.veredito {
+  margin: 0;
+  padding: 10px 12px;
+  border: 3px solid var(--tinta);
+  background: #ffe3f8;
+}
+
+.veredito--certo {
+  background: #d8f8e4;
+}
+
+.banner-cookies {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: var(--borda);
+  background: #fff7e8;
+  box-shadow: var(--sombra-g);
+}
+
+.banner-cookies p {
+  margin: 0;
+}
+
+.banner-cookies__titulo {
+  font: 700 22px var(--fonte-titulo);
+}
+
+.banner-cookies__botoes {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.banner-cookies__aceitar {
+  width: calc(100% + var(--aceites, 0) * 12px);
+  max-width: 100%;
+  font-size: calc(18px + var(--aceites, 0) * 4px);
+}
+
+/* Do jeito que muito banner faz: a saída boa é pequena e apagada. */
+.banner-cookies__discreto {
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 0;
+  background: none;
+  color: var(--apagado);
+  font: 500 14px var(--fonte-texto);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.banner-cookies__discreto:focus-visible {
+  outline: 4px solid var(--rosa);
+}
+
+.revisao {
+  padding: 4px 12px 10px;
+  border: 3px solid var(--tinta);
+  background: var(--branco);
+}
+
+.revisao summary small {
+  font: 500 14px var(--fonte-texto);
+  color: var(--apagado);
+}
+
+.revisao p {
+  margin: 8px 0 0;
+}
+
+.revisao__sabia {
+  padding: 8px 10px;
+  background: var(--lilas);
+}
+
+.selo-conquista {
+  margin: 0;
+  padding: 10px 12px;
+  border: 3px solid var(--tinta);
+  background: #ffe14d;
+  font-weight: 700;
+}
+
+/* A virada do Biscoitinho: treme, a tela apaga (escuro, sem clarão) e ele surge do mal. */
+#jogo .biscoitinho__img.transformando {
+  filter: drop-shadow(0 0 16px #ff3b6b) drop-shadow(5px 5px 0 var(--tinta));
+}
+
+.virada {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(circle at 75% 40%, #7a1036 0, var(--tinta) 70%);
+  pointer-events: none;
+}
+
+@keyframes chacoalhar {
+  25% { transform: translate(-3px, 1px) rotate(-2deg); }
+  75% { transform: translate(3px, -1px) rotate(2deg); }
+}
+
+@keyframes surgiu {
+  0% { transform: scale(.6) rotate(-10deg); }
+  60% { transform: scale(1.15) rotate(4deg); }
+}
+
+@keyframes virada {
+  40%, 55% { opacity: .95; }
+  100% { opacity: 0; }
+}
+
+.dossie__truque {
+  justify-self: start;
+  padding: 0 6px;
+  background: var(--tinta);
+  color: var(--branco);
+  font: 600 12px var(--fonte-titulo);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.truques {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.truques li {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 3px solid var(--tinta);
+  background: #ffe3f8;
+}
+
+.truques span {
+  font-size: .9em;
+}
