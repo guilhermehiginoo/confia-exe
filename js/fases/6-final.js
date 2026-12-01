@@ -358,7 +358,6 @@
   };
 
   // ---- Arena: o Biscoitão em cima à direita, o jogador de costas embaixo à esquerda ----
-  // shortcut: imagem provisória do jogador em SVG; trocar pela arte final (assets/jogador/) quando chegar.
   const JOGADOR = "assets/jogador/costas.svg";
 
   const infoChefe = () =>
