@@ -245,7 +245,7 @@
     botao.disabled = true;
     const img = jogo.querySelector(".biscoitinho__img");
     const tela = jogo.querySelector(".tela");
-    const mostrar = (emocao) => { img.src = `assets/biscoitinho/web/${emocao}.png`; };
+    const mostrar = (emocao) => { img.src = `assets/biscoitinho/${emocao}.png`; };
     trocarBiscoitinho("surpreso", "Ué… o que tá acontecendo comigo?! Eu… eu…");
     img.classList.add("transformando");
     C.Som.alerta();
@@ -378,7 +378,7 @@
         <div class="batalha">
           <div class="arena">
             <div class="arena__info arena__info--chefe">${infoChefe()}</div>
-            <img class="biscoitinho__img arena__chefe" src="assets/biscoitinho/web/mal.png" alt="Biscoitinho, mal">
+            <img class="biscoitinho__img arena__chefe" src="assets/biscoitinho/mal.png" alt="Biscoitinho, mal">
             <img class="arena__jogador" src="${JOGADOR}" alt="Você, de costas, com o celular erguido como escudo">
             <div class="arena__info arena__info--jogador">${infoJogador()}</div>
           </div>

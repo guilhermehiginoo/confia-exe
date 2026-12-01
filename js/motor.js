@@ -38,14 +38,14 @@
   const ir = (acao) => acoes[acao]();
 
   // Pré-carrega as expressões pra troca ser instantânea, sem o Biscoitinho piscar.
-  C.EMOCOES.forEach((e) => (new Image().src = `assets/biscoitinho/web/${e}.png`));
+  C.EMOCOES.forEach((e) => (new Image().src = `assets/biscoitinho/${e}.png`));
 
   // Troca só a imagem e a fala, no lugar: recriar o elemento faz a imagem sumir por um instante.
   const trocarBiscoitinho = (emocao, fala) => {
     const img = jogo.querySelector(".biscoitinho__img");
     const balao = jogo.querySelector(".fala");
     if (!img || !balao) return;
-    img.src = `assets/biscoitinho/web/${emocao}.png`;
+    img.src = `assets/biscoitinho/${emocao}.png`;
     img.alt = `Biscoitinho, ${emocao}`;
     balao.innerHTML = `<b>Biscoitinho:</b> ${C.esc(fala)}`;
   };

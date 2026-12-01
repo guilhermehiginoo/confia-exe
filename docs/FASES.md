@@ -238,7 +238,7 @@ Sons de golpe (soco, pancada e nocaute) são arquivos CC0 do OpenGameArt, em `as
 - **Ataque turbinado:** quando o ataque usa uma migalha do jogador (ex.: senha fraca → Senha Relâmpago), ele vem primeiro, avisa qual migalha usou e tira **2 corações**.
 - São 10 ataques, um por tema das fases: os 5 abaixo e mais Invasão de Outro Aparelho (duas etapas), Juntador de Pistas (perfil), Foto Fofoqueira (post), Amigo Fantasma (desconhecido) e Pix da Pressa.
 
-O Biscoitinho do Mal usa `assets/biscoitinho/web/mal.png` (original em `mal.jpeg`, fundo tirado com `tools/remover-fundo.swift`). A cada acerto na batalha ele aparece levando o golpe (`golpe.png`), e no Final Farelo, rachado e tonto (`derrotado.png`). O fundo dessas duas foi tirado só onde o branco encosta na borda, pra manter estrelinhas, farelos e o brilho.
+O Biscoitinho do Mal usa `assets/biscoitinho/mal.png` (original em `arte/biscoitinho/mal.jpeg`, fundo tirado com `tools/imagens/remover-fundo.swift`). A cada acerto na batalha ele aparece levando o golpe (`golpe.png`), e no Final Farelo, rachado e tonto (`derrotado.png`). O fundo dessas duas foi tirado só onde o branco encosta na borda, pra manter estrelinhas, farelos e o brilho.
 
 | Ataque | Defesa certa |
 |---|---|
