@@ -53,7 +53,7 @@ Tudo no jogo (falas, botões, posts, lições) é escrito pra esse público:
 
 ## Identidade visual
 
-- **Estilo:** Brutal laranja e roxo. Referência em `componentes.html` e `estilos/linear.html`.
+- **Estilo:** Brutal laranja e roxo. Referência em `componentes.html` e `docs/prototipo-linear.html`.
 - **Celular:** uma coluna, com o Biscoitinho e as escolhas embaixo, onde o polegar alcança.
 - **Computador:** conteúdo à esquerda e coluna lilás do Biscoitinho à direita.
 - **FaceCookie não imita o Facebook.** Nada de azul nem do logo deles; a marca é laranja e roxo.
