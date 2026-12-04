@@ -20,7 +20,13 @@
       licenca: "Software livre (GPL-3.0), da Open Home Foundation. Voz pt_BR-faber-medium, sob licença MIT.",
     },
     {
-      icone: "🎵", nome: "Pixabay", url: "https://pixabay.com/",
+      icone: "⚔️", nome: "Qwen-Image", url: "https://qwen.ai/",
+      uso: "Modelo open-source utilizado para geração de imagens.",
+      licenca: "Apache License 2.0",
+      licencaUrl: "https://github.com/QwenLM/Qwen-Image",
+    },
+    {
+      icone: "🖼️", nome: "Pixabay", url: "https://pixabay.com/",
       uso: "Música de fundo: \"Playful\" (Playful Music), de andriih.",
       licenca: "Licença de Conteúdo do Pixabay: uso gratuito, com crédito ao autor.",
       licencaUrl: "https://pixabay.com/service/license-summary/",
