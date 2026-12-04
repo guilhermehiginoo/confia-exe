@@ -9,6 +9,7 @@
     "Lázaro Gabriel Ewerton da Silva Santos",
     "Mariana Raquel de Morais",
     "Victor Emanuel Oliveira Silva",
+    "Dennys Leite Maia (visão pedagógica)",
   ];
   const LICENCA = { nome: "CC BY-NC-SA 4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/" };
 
